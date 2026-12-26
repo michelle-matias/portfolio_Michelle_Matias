@@ -2,23 +2,23 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { SiteShell } from "@/components/layout/SiteShell";
-import { navigation } from "@/content/navigation";
+import { getNavigation } from "@/lib/getNavigation";
 import { isCurrentSection } from "@/lib/isCurrentSection";
 
 const usePathname = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ usePathname }));
 
 beforeEach(() => {
-  usePathname.mockReturnValue("/");
+  usePathname.mockReturnValue("/en");
 });
 
 describe("isCurrentSection", () => {
   it.each([
-    ["/", "/", true],
-    ["/", "/about", false],
-    ["/projects", "/projects", true],
-    ["/projects", "/projects/example", true],
-    ["/projects", "/projects-archive", false],
+    ["/en", "/en", true],
+    ["/en", "/en/about", false],
+    ["/pt/projects", "/pt/projects", true],
+    ["/pt/projects", "/pt/projects/example", true],
+    ["/pt/projects", "/pt/projects-archive", false],
   ])("link %s on page %s: %s", (href, pathname, expected) => {
     expect(isCurrentSection(href, pathname)).toBe(expected);
   });
@@ -26,7 +26,7 @@ describe("isCurrentSection", () => {
 
 describe("SiteShell", () => {
   it("links to the main content before anything else", () => {
-    render(<SiteShell>Page</SiteShell>);
+    render(<SiteShell locale="en">Page</SiteShell>);
     const main = screen.getByRole("main");
     expect(main).toHaveTextContent("Page");
     expect(screen.getAllByRole("link")[0]).toHaveAttribute(
@@ -37,26 +37,29 @@ describe("SiteShell", () => {
 });
 
 describe("MobileMenu", () => {
+  const links = getNavigation("en");
+  const renderMenu = () =>
+    render(<MobileMenu links={links} label="Menu" navigationLabel="Main" />);
   const menuButton = () => screen.getByRole("button", { name: "Menu" });
   const openMenu = () => {
-    render(<MobileMenu />);
+    renderMenu();
     fireEvent.click(menuButton());
   };
 
   it("is closed at first and opens with every link", () => {
-    render(<MobileMenu />);
+    renderMenu();
     expect(menuButton()).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
 
     fireEvent.click(menuButton());
     expect(menuButton()).toHaveAttribute("aria-expanded", "true");
     expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual(
-      navigation.map((link) => link.label),
+      links.map((link) => link.label),
     );
   });
 
   it("marks only the current page", () => {
-    usePathname.mockReturnValue("/about");
+    usePathname.mockReturnValue("/en/about");
     openMenu();
     const list = within(screen.getByRole("list"));
     expect(list.getByRole("link", { current: "page" })).toHaveTextContent(
@@ -65,7 +68,7 @@ describe("MobileMenu", () => {
   });
 
   it("marks the section of a nested page", () => {
-    usePathname.mockReturnValue("/projects/example");
+    usePathname.mockReturnValue("/en/projects/example");
     openMenu();
     expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute(
       "aria-current",

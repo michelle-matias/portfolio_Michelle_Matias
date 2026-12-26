@@ -1,4 +1,5 @@
 import { PagePlaceholder } from "@/components/ui/PagePlaceholder";
+import { getPageText } from "@/lib/getPageText";
 
 /**
  * Reusable case study route. Project content will be loaded from
@@ -6,13 +7,13 @@ import { PagePlaceholder } from "@/components/ui/PagePlaceholder";
  */
 export default async function ProjectCaseStudyPage({
   params,
-}: PageProps<"/projects/[slug]">) {
-  const { slug } = await params;
+}: PageProps<"/[locale]/projects/[slug]">) {
+  const { text } = await getPageText(params);
 
   return (
     <PagePlaceholder
-      title="Project Case Study"
-      description={`Placeholder for the case study with slug "${slug}".`}
+      title={text.pageTitles.caseStudy}
+      description={text.pagePlaceholder}
     />
   );
 }

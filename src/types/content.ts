@@ -3,7 +3,11 @@
  *
  * Optional fields and empty lists mean "not provided by the owner yet".
  * Pages hide what is missing and never fill the gap with invented content.
+ *
+ * `Text` is written in every language. Names that never change are strings.
  */
+
+import type { Text } from "@/lib/i18n";
 
 /** A year (`2025`) or a year and month (`2025-10`). */
 export type PartialDate = `${number}` | `${number}-${number}`;
@@ -16,8 +20,8 @@ export type Period = {
 export type Profile = {
   name: string;
   /** Professional title, shown next to the name. */
-  title: string;
-  summary: string;
+  title: Text;
+  summary: Text;
   links: ProfileLinks;
 };
 
@@ -30,11 +34,11 @@ export type ProfileLinks = {
 
 export type Education = {
   id: string;
-  title: string;
-  institution: string;
-  location?: string;
+  title: Text;
+  institution: Text;
+  location?: Text;
   period: Period;
-  description: string;
+  description: Text;
 };
 
 export type ExperienceKind = "professional" | "academic" | "volunteer";
@@ -44,25 +48,25 @@ export type Experience = {
   kind: ExperienceKind;
   organisation: string;
   /** What the organisation is, when the name alone is unclear. */
-  context?: string;
+  context?: Text;
   /** Job title. Omitted when the résumé does not state one. */
-  role?: string;
+  role?: Text;
   period: Period;
-  description?: string;
+  description?: Text;
 };
 
 export type Certification = {
   id: string;
-  title: string;
+  title: string | Text;
   issuer: string;
   date: PartialDate;
   url?: string;
 };
 
 export type SpokenLanguage = {
-  name: string;
+  name: Text;
   /** For example "Native", or a CEFR level such as "B2". */
-  level: string;
+  level: string | Text;
 };
 
 export type SkillCategory =
@@ -70,32 +74,32 @@ export type SkillCategory =
 
 /** Skills have no score or percentage, by design. */
 export type Skill = {
-  name: string;
+  name: string | Text;
   category: SkillCategory;
 };
 
 export type ProjectImage = {
   /** Path inside `public/`, starting with a slash. */
   src: string;
-  alt: string;
+  alt: Text;
   width: number;
   height: number;
-  caption?: string;
+  caption?: Text;
 };
 
 export type ProjectChallenge = {
-  challenge: string;
-  solution: string;
+  challenge: Text;
+  solution: Text;
 };
 
 export type Project = {
-  /** Used in the address: `/projects/<slug>`. */
+  /** Used in the address: `/en/projects/<slug>`. */
   slug: string;
-  title: string;
-  category: string;
+  title: string | Text;
+  category: Text;
   date: PartialDate;
   /** One or two sentences for the project card. */
-  description: string;
+  description: Text;
   /** Use the same names as in `skills.ts`, so the Skills page can link here. */
   technologies: string[];
   featured: boolean;
@@ -103,14 +107,14 @@ export type Project = {
   repositoryUrl?: string;
   demoUrl?: string;
   caseStudy: {
-    overview: string;
-    objectives: string[];
-    functionalities: string[];
+    overview: Text;
+    objectives: Text[];
+    functionalities: Text[];
     /** What the owner did personally. Essential for group work. */
-    contributions: string[];
-    implementation?: string;
+    contributions: Text[];
+    implementation?: Text;
     challenges: ProjectChallenge[];
-    learnings: string[];
+    learnings: Text[];
     screenshots: ProjectImage[];
   };
 };

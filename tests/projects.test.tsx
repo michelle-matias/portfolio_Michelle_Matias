@@ -52,14 +52,15 @@ describe("published projects", () => {
 
 describe("formatPartialDate", () => {
   it("shows the month only when it is known", () => {
-    expect(formatPartialDate("2025")).toBe("2025");
-    expect(formatPartialDate("2025-01")).toBe("Jan 2025");
+    expect(formatPartialDate("2025", "en")).toBe("2025");
+    expect(formatPartialDate("2025-01", "en")).toBe("Jan 2025");
+    expect(formatPartialDate("2025-01", "pt")).toBe("01/2025");
   });
 });
 
 describe("ProjectCard", () => {
   it("shows the project and links to its case study", () => {
-    render(<ProjectCard project={createProject()} />);
+    render(<ProjectCard locale="en" project={createProject()} />);
 
     expect(
       screen.getByRole("heading", { level: 3, name: "Sample project" }),
@@ -69,15 +70,27 @@ describe("ProjectCard", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "View case study: Sample project" }),
-    ).toHaveAttribute("href", "/projects/sample");
+    ).toHaveAttribute("href", "/en/projects/sample");
+  });
+
+  it("shows the project in Portuguese", () => {
+    render(<ProjectCard locale="pt" project={createProject()} />);
+
+    expect(screen.getByText("Descrição de exemplo.")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Ver estudo de caso: Sample project" }),
+    ).toHaveAttribute("href", "/pt/projects/sample");
   });
 
   it("shows repository and demo links only when they exist", () => {
-    const { rerender } = render(<ProjectCard project={createProject()} />);
+    const { rerender } = render(
+      <ProjectCard locale="en" project={createProject()} />,
+    );
     expect(screen.getAllByRole("link")).toHaveLength(1);
 
     rerender(
       <ProjectCard
+        locale="en"
         project={createProject({
           repositoryUrl: "https://example.com/code",
           demoUrl: "https://example.com/demo",

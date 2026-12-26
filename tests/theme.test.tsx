@@ -49,7 +49,7 @@ describe("theme script", () => {
 describe("ThemeSwitch", () => {
   it("changes and remembers the theme", () => {
     runThemeScript();
-    render(<ThemeSwitch />);
+    render(<ThemeSwitch label="Dark theme" />);
     expect(themeSwitch()).toHaveAttribute("aria-pressed", "false");
 
     fireEvent.click(themeSwitch());
@@ -60,13 +60,13 @@ describe("ThemeSwitch", () => {
   it("shows the theme chosen before it loaded", () => {
     localStorage.setItem("theme", "dark");
     runThemeScript();
-    render(<ThemeSwitch />);
+    render(<ThemeSwitch label="Dark theme" />);
     expect(themeSwitch()).toHaveAttribute("aria-pressed", "true");
   });
 
   it("follows system changes only until a choice is saved", () => {
     runThemeScript();
-    render(<ThemeSwitch />);
+    render(<ThemeSwitch label="Dark theme" />);
 
     systemIsDark = true;
     notifySystemChange();

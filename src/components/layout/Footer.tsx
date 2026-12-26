@@ -1,26 +1,32 @@
 import Link from "next/link";
-import { navigation } from "@/content/navigation";
+import { interfaceText } from "@/content/interface";
 import { profile } from "@/content/profile";
+import { getNavigation } from "@/lib/getNavigation";
+import { localize, type Locale } from "@/lib/i18n";
 import type { ProfileLinks } from "@/types/content";
 
 const linkClasses =
   "inline-block py-1 underline-offset-4 enabled-hover:underline";
 
 /** Only the links the owner has provided. */
-function getProfessionalLinks({ github, linkedin, email }: ProfileLinks) {
+function getProfessionalLinks(
+  { github, linkedin, email }: ProfileLinks,
+  emailLabel: string,
+) {
   return [
     { label: "GitHub", href: github },
     { label: "LinkedIn", href: linkedin },
-    { label: "Email", href: email && `mailto:${email}` },
+    { label: emailLabel, href: email && `mailto:${email}` },
   ].filter((link): link is { label: string; href: string } =>
     Boolean(link.href),
   );
 }
 
-type FooterProps = { links?: ProfileLinks };
+type FooterProps = { locale: Locale; links?: ProfileLinks };
 
-export function Footer({ links = profile.links }: FooterProps) {
-  const professionalLinks = getProfessionalLinks(links);
+export function Footer({ locale, links = profile.links }: FooterProps) {
+  const text = localize(interfaceText.footer, locale);
+  const professionalLinks = getProfessionalLinks(links, text.email);
 
   return (
     <footer className="inverse">
@@ -29,7 +35,7 @@ export function Footer({ links = profile.links }: FooterProps) {
           <div>
             <p className="font-display text-headline-sm">{profile.name}</p>
             <p className="mt-space-xs font-mono text-code-lg text-decorative">
-              {profile.title}
+              {localize(profile.title, locale)}
             </p>
           </div>
           <nav aria-labelledby="footer-navigation">
@@ -37,10 +43,10 @@ export function Footer({ links = profile.links }: FooterProps) {
               id="footer-navigation"
               className="mb-space-sm font-mono text-code-lg text-decorative"
             >
-              Navigation
+              {text.navigation}
             </h2>
             <ul>
-              {navigation.map(({ label, href }) => (
+              {getNavigation(locale).map(({ label, href }) => (
                 <li key={href}>
                   <Link href={href} className={linkClasses}>
                     {label}
@@ -55,7 +61,7 @@ export function Footer({ links = profile.links }: FooterProps) {
                 id="footer-links"
                 className="mb-space-sm font-mono text-code-lg text-decorative"
               >
-                Connect
+                {text.connect}
               </h2>
               <ul>
                 {professionalLinks.map(({ label, href }) => (

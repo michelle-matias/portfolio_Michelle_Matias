@@ -110,7 +110,7 @@ Shared components live in `src/components/ui/`. The comments in each file descri
 
 ```tsx
 <SectionHeading label="Selected work" title="Projects" />
-<ButtonLink href="/projects">Explore My Projects</ButtonLink>
+<ButtonLink href={addLocale("/projects", locale)}>Explore My Projects</ButtonLink>
 <TagList label="Technologies" tags={project.technologies} />
 ```
 
