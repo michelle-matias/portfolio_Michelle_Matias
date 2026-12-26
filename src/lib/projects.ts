@@ -26,3 +26,13 @@ export function getFeaturedProjects(
     .filter((project) => project.featured)
     .slice(0, limit);
 }
+
+/** The projects that use a technology, newest first. */
+export function getProjectsUsing(
+  technology: string,
+  projects: Project[] = allProjects,
+) {
+  return getProjects(projects).filter((project) =>
+    project.technologies.includes(technology),
+  );
+}

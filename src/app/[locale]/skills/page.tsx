@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PagePlaceholder } from "@/components/ui/PagePlaceholder";
+import { SkillsOverview } from "@/components/pages/SkillsOverview";
 import { getPageText } from "@/lib/getPageText";
 
 export async function generateMetadata({
@@ -12,12 +12,7 @@ export async function generateMetadata({
 export default async function SkillsPage({
   params,
 }: PageProps<"/[locale]/skills">) {
-  const { text } = await getPageText(params);
+  const { locale, text } = await getPageText(params);
 
-  return (
-    <PagePlaceholder
-      title={text.pageTitles.skills}
-      description={text.pagePlaceholder}
-    />
-  );
+  return <SkillsOverview locale={locale} title={text.pageTitles.skills} />;
 }
