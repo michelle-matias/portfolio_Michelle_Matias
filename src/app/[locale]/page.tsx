@@ -1,5 +1,6 @@
 import { HomeContact } from "@/components/pages/HomeContact";
 import { HomeHero } from "@/components/pages/HomeHero";
+import { HomeTechnologies } from "@/components/pages/HomeTechnologies";
 import { getPageText } from "@/lib/getPageText";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
@@ -8,6 +9,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     <>
       <HomeHero locale={locale} />
+      <HomeTechnologies locale={locale} />
       <HomeContact locale={locale} />
     </>
   );

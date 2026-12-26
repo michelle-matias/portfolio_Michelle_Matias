@@ -70,6 +70,12 @@ export function removeLocale(path: string) {
   return isLocale(first) ? `/${rest.join("/")}` : path;
 }
 
+/** Reads the language of an address, for code that gets no parameters. */
+export function getPathLocale(path: string): Locale {
+  const first = path.split("/")[1] ?? "";
+  return isLocale(first) ? first : defaultLocale;
+}
+
 /** Picks a language from the browser's `Accept-Language` header. */
 export function getPreferredLocale(acceptLanguage: string | null): Locale {
   const preferred = (acceptLanguage ?? "")

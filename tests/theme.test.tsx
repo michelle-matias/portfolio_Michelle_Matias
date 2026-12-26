@@ -64,6 +64,13 @@ describe("ThemeSwitch", () => {
     expect(themeSwitch()).toHaveAttribute("aria-pressed", "true");
   });
 
+  it("applies the saved choice where the script did not run", () => {
+    systemIsDark = true;
+    localStorage.setItem("theme", "light");
+    render(<ThemeSwitch label="Dark theme" />);
+    expect(currentTheme()).toBe("light");
+  });
+
   it("follows system changes only until a choice is saved", () => {
     runThemeScript();
     render(<ThemeSwitch label="Dark theme" />);
