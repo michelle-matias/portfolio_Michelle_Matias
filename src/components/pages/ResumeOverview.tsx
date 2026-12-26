@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SplitSection } from "@/components/ui/SplitSection";
 import { Timeline } from "@/components/ui/Timeline";
 import { resumePageText } from "@/content/pages/resume";
 import { profile } from "@/content/profile";
@@ -12,7 +13,6 @@ import type {
   Experience,
   SpokenLanguage,
 } from "@/types/content";
-import { ResumeSection } from "./ResumeSection";
 
 type Resume = {
   education: Education[];
@@ -72,20 +72,20 @@ export function ResumeOverview({
         description={profession}
       />
 
-      <ResumeSection id="summary" title={text.summary}>
+      <SplitSection id="summary" title={text.summary}>
         <p className="max-w-prose text-body-lg">{summary}</p>
-      </ResumeSection>
+      </SplitSection>
 
       {timelines
         .filter(({ items }) => items.length > 0)
         .map(({ id, items }) => (
-          <ResumeSection key={id} id={id} title={text[id]}>
+          <SplitSection key={id} id={id} title={text[id]}>
             <Timeline items={[...items]} />
-          </ResumeSection>
+          </SplitSection>
         ))}
 
       {certifications.length > 0 && (
-        <ResumeSection id="certifications" title={text.certifications}>
+        <SplitSection id="certifications" title={text.certifications}>
           <ul className="space-y-space-md">
             {certifications.map((item) => (
               <li key={item.id}>
@@ -107,11 +107,11 @@ export function ResumeOverview({
               </li>
             ))}
           </ul>
-        </ResumeSection>
+        </SplitSection>
       )}
 
       {spokenLanguages.length > 0 && (
-        <ResumeSection id="languages" title={text.spokenLanguages}>
+        <SplitSection id="languages" title={text.spokenLanguages}>
           <dl className="space-y-space-sm">
             {spokenLanguages.map((language) => (
               <div
@@ -123,7 +123,7 @@ export function ResumeOverview({
               </div>
             ))}
           </dl>
-        </ResumeSection>
+        </SplitSection>
       )}
     </div>
   );

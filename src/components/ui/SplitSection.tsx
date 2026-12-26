@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-type ResumeSectionProps = {
+type SplitSectionProps = {
   /** Used for the heading's `id`, so it must be unique on the page. */
   id: string;
   title: string;
@@ -8,7 +8,7 @@ type ResumeSectionProps = {
 };
 
 /** A heading that stays beside its content on wide screens. */
-export function ResumeSection({ id, title, children }: ResumeSectionProps) {
+export function SplitSection({ id, title, children }: SplitSectionProps) {
   return (
     <section
       aria-labelledby={id}
