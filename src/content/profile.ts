@@ -16,5 +16,7 @@ export const profile: Profile = {
   },
   links: {
     github: "https://github.com/michelle-matias",
+    linkedin: "https://www.linkedin.com/in/michelle-matias-66a25621a/",
+    email: "michellermatias@gmail.com",
   },
 };
