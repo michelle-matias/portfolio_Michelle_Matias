@@ -1,14 +1,234 @@
 /*
- * Design tokens.
+ * Design tokens: the single home for every design value.
  *
- * This file is the single home for design tokens (colours, typography,
- * spacing, radii, shadows). The full set is defined from DESIGN.md in the
- * dedicated design-system issue. Until then only the font families are wired,
- * so that the three typefaces from DESIGN.md are available as utilities:
- *   font-display (Playfair Display), font-sans (Inter), font-mono (JetBrains Mono).
+ * 1. Palette   raw brand colours. Never use these in components.
+ * 2. Roles     what a colour is for. A theme overrides only this layer.
+ * 3. @theme    exposes the roles and scales as Tailwind utilities.
+ *
+ * Usage guide: docs/design-system.md. Specification: DESIGN.md.
  */
+
+/* ---------- 1. Palette and 2. Roles ---------- */
+
+:root {
+  --palette-ivory: #faf7f5;
+  --palette-blush: #eed8df;
+  --palette-rose: #b88b9d;
+  --palette-mauve: #79576c;
+  --palette-plum: #302832;
+  --palette-white: #ffffff;
+
+  /* Surfaces */
+  --role-canvas: var(--palette-ivory);
+  --role-surface: var(--palette-white);
+  --role-surface-soft: rgb(238 216 223 / 0.35);
+  --role-surface-strong: var(--palette-blush);
+  --role-surface-inverse: var(--palette-plum);
+  --role-glass: rgb(250 247 245 / 0.82);
+  --role-glass-border: rgb(238 216 223 / 0.6);
+
+  /* Text */
+  --role-text: var(--palette-plum);
+  --role-text-muted: #665a66;
+  --role-text-inverse: var(--palette-ivory);
+
+  /* Accents. Decorative fails text contrast on light surfaces. */
+  --role-accent: var(--palette-mauve);
+  --role-accent-hover: var(--palette-plum);
+  --role-on-accent: var(--palette-ivory);
+  --role-decorative: var(--palette-rose);
+
+  /* Lines. Control borders need 3:1 contrast (WCAG 1.4.11). */
+  --role-border: var(--palette-blush);
+  --role-border-control: #9e7185;
+  --role-focus: var(--palette-mauve);
+  --role-focus-glow: rgb(184 139 157 / 0.2);
+
+  /* Feedback */
+  --role-success: #2f6b4f;
+  --role-warning: #8a5300;
+  --role-error: #ba1a1a;
+
+  /* Elevation */
+  --role-shadow-card: 0 16px 36px -12px rgb(48 40 50 / 0.08);
+  --role-shadow-raised: 0 20px 44px -12px rgb(121 87 108 / 0.2);
+  --role-shadow-button: 0 6px 20px -4px rgb(121 87 108 / 0.35);
+
+  /* Gradient for call-to-action panels */
+  --role-gradient-panel: linear-gradient(
+    135deg,
+    var(--palette-blush),
+    var(--palette-ivory)
+  );
+
+  /* Responsive values: mobile first, enlarged from the breakpoints below. */
+  --type-display-size: 2.25rem;
+  --type-display-leading: 2.75rem;
+  --type-display-tracking: -0.01em;
+  --type-headline-lg-size: 1.75rem;
+  --type-headline-lg-leading: 2.25rem;
+  --type-headline-lg-tracking: 0em;
+  --page-margin: 1.25rem;
+  --section-padding: 3.5rem;
+  --arch-radius: 5rem 5rem 1rem 1rem;
+}
+
+/* Tablet. Keep in step with --breakpoint-md. */
+@media (width >= 48rem) {
+  :root {
+    --type-display-size: 3.5rem;
+    --type-display-leading: 4rem;
+    --type-display-tracking: -0.02em;
+    --type-headline-lg-size: 2.5rem;
+    --type-headline-lg-leading: 3rem;
+    --type-headline-lg-tracking: -0.01em;
+    --page-margin: 2.5rem;
+    --section-padding: 5rem;
+    --arch-radius: 7.5rem 7.5rem 1.5rem 1.5rem;
+  }
+}
+
+/* Desktop. Keep in step with --breakpoint-lg. */
+@media (width >= 64rem) {
+  :root {
+    --page-margin: 5rem;
+    --section-padding: 7rem;
+  }
+}
+
+/* ---------- 3. Tailwind theme ---------- */
+
+/* `initial` removes Tailwind's defaults, so only design tokens are available. */
 @theme inline {
-  --font-display: var(--font-playfair-display);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains-mono);
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-canvas: var(--role-canvas);
+  --color-surface: var(--role-surface);
+  --color-surface-soft: var(--role-surface-soft);
+  --color-surface-strong: var(--role-surface-strong);
+  --color-surface-inverse: var(--role-surface-inverse);
+  --color-text: var(--role-text);
+  --color-text-muted: var(--role-text-muted);
+  --color-text-inverse: var(--role-text-inverse);
+  --color-accent: var(--role-accent);
+  --color-accent-hover: var(--role-accent-hover);
+  --color-on-accent: var(--role-on-accent);
+  --color-decorative: var(--role-decorative);
+  --color-border: var(--role-border);
+  --color-border-control: var(--role-border-control);
+  --color-focus: var(--role-focus);
+  --color-success: var(--role-success);
+  --color-warning: var(--role-warning);
+  --color-error: var(--role-error);
+
+  --font-*: initial;
+  --font-display: var(--font-playfair-display), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-display: var(--type-display-size);
+  --text-display--line-height: var(--type-display-leading);
+  --text-display--letter-spacing: var(--type-display-tracking);
+  --text-display--font-weight: 600;
+  --text-headline-lg: var(--type-headline-lg-size);
+  --text-headline-lg--line-height: var(--type-headline-lg-leading);
+  --text-headline-lg--letter-spacing: var(--type-headline-lg-tracking);
+  --text-headline-lg--font-weight: 500;
+  --text-headline-md: 1.75rem;
+  --text-headline-md--line-height: 2.25rem;
+  --text-headline-md--font-weight: 500;
+  --text-headline-sm: 1.375rem;
+  --text-headline-sm--line-height: 1.875rem;
+  --text-headline-sm--font-weight: 600;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75rem;
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.5rem;
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-button: 0.875rem;
+  --text-button--line-height: 1.25rem;
+  --text-button--font-weight: 500;
+  --text-code-lg: 0.875rem;
+  --text-code-lg--line-height: 1.25rem;
+  --text-code-lg--letter-spacing: 0.02em;
+  --text-code-lg--font-weight: 500;
+  --text-code-sm: 0.6875rem;
+  --text-code-sm--line-height: 1rem;
+  --text-code-sm--letter-spacing: 0.04em;
+  --text-code-sm--font-weight: 500;
+
+  /* Named steps on top of Tailwind's 0.25rem scale, e.g. gap-space-md. */
+  --spacing-space-xs: 0.375rem;
+  --spacing-space-sm: 0.75rem;
+  --spacing-space-md: 1.25rem;
+  --spacing-space-lg: 2rem;
+  --spacing-space-xl: 3.5rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-gutter-lg: 2.5rem;
+
+  --container-page: 80rem;
+  --container-prose: 42rem;
+
+  --radius-*: initial;
+  --radius: 1rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 1.5rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-card: var(--role-shadow-card);
+  --shadow-raised: var(--role-shadow-raised);
+  --shadow-button: var(--role-shadow-button);
+
+  --background-image-panel: var(--role-gradient-panel);
+
+  --blur-glass: 16px;
+
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ---------- Utilities for values Tailwind has no scale for ---------- */
+
+/* Centred page column with responsive side margins. */
+@utility page-container {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+/* Vertical rhythm between page sections. */
+@utility page-section {
+  padding-block: var(--section-padding);
+}
+
+/* Arched frame for portraits and project previews. */
+@utility arch {
+  border-radius: var(--arch-radius);
+  overflow: hidden;
+}
+
+/* Translucent plane for floating bars. */
+@utility glass {
+  background-color: var(--role-glass);
+  border-color: var(--role-glass-border);
+  backdrop-filter: blur(var(--blur-glass));
+}
+
+/* Dark plum plane for the footer and code snippets. The focus colour changes
+   because mauve has too little contrast here. */
+@utility inverse {
+  background-color: var(--role-surface-inverse);
+  color: var(--role-text-inverse);
+  --role-focus: var(--palette-blush);
 }

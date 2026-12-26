@@ -1,2 +1,81 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--role-border);
+  }
+
+  body {
+    @apply bg-canvas font-sans text-body-md text-text;
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  h1 {
+    @apply text-display;
+  }
+
+  h2 {
+    @apply text-headline-lg;
+  }
+
+  h3 {
+    @apply text-headline-md;
+  }
+
+  h4 {
+    @apply text-headline-sm;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* The solid outline carries the contrast; the glow is decorative. */
+  :focus-visible {
+    outline: 2px solid var(--role-focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--role-focus-glow);
+  }
+
+  ::selection {
+    background-color: var(--role-surface-strong);
+    color: var(--role-text);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
