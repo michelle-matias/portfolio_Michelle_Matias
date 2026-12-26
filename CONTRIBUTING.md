@@ -87,7 +87,7 @@ The description contains these sections, in this order:
 2. **Related Issue:** `Closes #ISSUE_NUMBER`.
 3. **Changes Implemented:** primary changes, new or updated components, and architectural decisions.
 4. **Design & UI Changes:** visual changes and how they follow the design system.
-5. **Screenshots:** before and after, on desktop and mobile, for visual changes.
+5. **Screenshots:** before and after, on desktop and mobile, for visual changes. Store them in `docs/screenshots/<issue>/`.
 6. **Testing & Validation:** the checks performed and their actual results.
 7. **Checklist:** see below.
 8. **Additional Notes:** limitations, known issues, decisions and follow-up work.
@@ -98,15 +98,15 @@ Tick an item only after verifying it. If an item does not apply, leave it untick
 
 - [ ] Implementation meets the issue's acceptance criteria.
 - [ ] Existing functionality remains intact.
-- [ ] Design system guidelines are followed.
+- [ ] Design system guidelines are followed, with no design values outside the tokens.
 - [ ] Desktop and mobile layouts have been verified where applicable.
-- [ ] Accessibility has been considered.
-- [ ] Linting passes.
+- [ ] Accessibility has been considered (semantic HTML, keyboard and screen reader).
+- [ ] Linting and the format check pass.
 - [ ] Type checking passes.
 - [ ] Relevant automated tests pass.
 - [ ] Production build passes.
 - [ ] Documentation has been updated where necessary.
-- [ ] No unrelated changes or exposed secrets are included.
+- [ ] No unrelated changes, exposed secrets or invented personal information are included.
 
 ## Verification
 
@@ -120,7 +120,7 @@ npm run test
 npm run build
 ```
 
-These scripts arrive with the project foundation (#16) and the test setup (#19). Until then, say in the pull request which checks could not be run.
+GitHub Actions runs the same checks on every pull request.
 
 For visual changes, also check the page at 375px, 768px and 1280px wide, using only the keyboard, and with reduced motion enabled.
 
