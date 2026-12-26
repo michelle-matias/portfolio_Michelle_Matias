@@ -5,8 +5,9 @@ import { resumePageText } from "@/content/pages/resume";
 import { profile } from "@/content/profile";
 import * as siteResume from "@/content/resume";
 import { formatPartialDate } from "@/lib/formatPartialDate";
-import { formatPeriod } from "@/lib/formatPeriod";
+import { getEducationItems, getExperienceItems } from "@/lib/getTimelineItems";
 import { localize, type Locale } from "@/lib/i18n";
+import { joinDetails } from "@/lib/joinDetails";
 import type {
   Certification,
   Education,
@@ -23,10 +24,6 @@ type Resume = {
 
 type ResumeOverviewProps = { locale: Locale; title: string; resume?: Resume };
 
-/** Joins the details that exist, e.g. "Continente · Christmas season". */
-const joinDetails = (...details: (string | undefined)[]) =>
-  details.filter(Boolean).join(" · ");
-
 export function ResumeOverview({
   locale,
   title,
@@ -34,33 +31,16 @@ export function ResumeOverview({
 }: ResumeOverviewProps) {
   const text = localize(resumePageText, locale);
   const { name, title: profession, summary } = localize(profile, locale);
-  const { education, experience, certifications, spokenLanguages } = localize(
-    resume,
-    locale,
-  );
+  const { certifications, spokenLanguages } = localize(resume, locale);
 
-  const educationItems = education.map((item) => ({
-    ...item,
-    subtitle: joinDetails(item.institution, item.location),
-    period: formatPeriod(item.period, locale),
-  }));
-
-  const getExperienceItems = (kind: Experience["kind"]) =>
-    experience
-      .filter((item) => item.kind === kind)
-      .map(({ id, organisation, context, role, period, description }) => ({
-        id,
-        title: role ?? organisation,
-        subtitle: joinDetails(role && organisation, context),
-        period: formatPeriod(period, locale),
-        description,
-      }));
+  const getExperience = (kind: Experience["kind"]) =>
+    getExperienceItems(resume.experience, kind, locale);
 
   const timelines = [
-    { id: "education", items: educationItems },
-    { id: "professional", items: getExperienceItems("professional") },
-    { id: "academic", items: getExperienceItems("academic") },
-    { id: "volunteer", items: getExperienceItems("volunteer") },
+    { id: "education", items: getEducationItems(resume.education, locale) },
+    { id: "professional", items: getExperience("professional") },
+    { id: "academic", items: getExperience("academic") },
+    { id: "volunteer", items: getExperience("volunteer") },
   ] as const;
 
   return (
@@ -80,7 +60,7 @@ export function ResumeOverview({
         .filter(({ items }) => items.length > 0)
         .map(({ id, items }) => (
           <SplitSection key={id} id={id} title={text[id]}>
-            <Timeline items={[...items]} />
+            <Timeline items={items} />
           </SplitSection>
         ))}
 
