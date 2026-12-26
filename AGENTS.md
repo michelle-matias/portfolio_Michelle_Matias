@@ -39,7 +39,7 @@ Personal resume and portfolio website. Stack: Next.js (App Router), React, TypeS
 
 The folder structure is documented in [`README.md`](README.md#project-structure). Keep to it: route files in `src/app/`, shared and reusable components in `src/components/`, content in `src/content/`, and design tokens in `src/styles/`.
 
-No testing framework is installed yet; it is added in a dedicated issue. Put tests in `tests/`.
+Tests use Vitest and React Testing Library. Put them in `tests/`, find elements by role or label, and test behaviour instead of implementation details.
 
 ## Verification
 
@@ -49,6 +49,7 @@ Before reporting work as complete, run and report honestly:
 npm run lint
 npm run format:check
 npm run typecheck
+npm run test
 npm run build
 ```
 
