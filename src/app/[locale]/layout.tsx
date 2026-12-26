@@ -1,27 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
-import { SiteShell } from "@/components/layout/SiteShell";
+import { SiteDocument } from "@/components/layout/SiteDocument";
 import { profile } from "@/content/profile";
 import { getPageText } from "@/lib/getPageText";
-import { languageTags, locales } from "@/lib/i18n";
-import { themeScript } from "@/lib/theme";
-import "../globals.css";
+import { locales } from "@/lib/i18n";
 
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair-display",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-});
+/** Other languages do not exist: they get `global-not-found.tsx`. */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -43,19 +27,5 @@ export default async function RootLayout({
 }: LayoutProps<"/[locale]">) {
   const { locale } = await getPageText(params);
 
-  return (
-    <html
-      lang={languageTags[locale]}
-      // The theme script changes this element before React starts.
-      suppressHydrationWarning
-      className={`${playfairDisplay.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body className="antialiased">
-        <SiteShell locale={locale}>{children}</SiteShell>
-      </body>
-    </html>
-  );
+  return <SiteDocument locale={locale}>{children}</SiteDocument>;
 }
