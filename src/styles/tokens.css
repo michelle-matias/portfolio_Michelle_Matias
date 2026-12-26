@@ -232,3 +232,12 @@
   color: var(--role-text-inverse);
   --role-focus: var(--palette-blush);
 }
+
+/* Hover styles that skip disabled controls and touch screens. */
+@custom-variant enabled-hover {
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled="true"]) {
+      @slot;
+    }
+  }
+}
