@@ -64,6 +64,7 @@ The site is then available at <http://localhost:3000>.
 ```text
 .
 ├── .github/
+│   ├── ISSUE_TEMPLATE/          # Feature and bug templates
 │   ├── workflows/ci.yml         # Checks that run on every pull request
 │   └── pull_request_template.md
 ├── docs/
@@ -84,6 +85,7 @@ The site is then available at <http://localhost:3000>.
 │   └── types/                   # Type definitions
 ├── tests/                       # Unit and component tests
 ├── AGENTS.md                    # Shared rules for AI coding assistants
+├── CONTRIBUTING.md              # Issue, branch, commit and pull request rules
 ├── CLAUDE.md                    # Claude Code-specific instructions
 └── DESIGN.md                    # Official design specification
 ```
@@ -109,4 +111,4 @@ GitHub Actions runs linting, the format check, type checking, the tests and the 
 
 ## Development workflow
 
-Work is managed through GitHub milestones, parent issues and sub-issues. Each issue is implemented on its own branch and merged through a pull request. See [`AGENTS.md`](AGENTS.md) for the full development rules.
+Work is managed through GitHub milestones, parent issues and sub-issues. Each issue is implemented on its own branch and merged through a pull request. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the workflow and [`AGENTS.md`](AGENTS.md) for the rules that AI coding assistants follow.

@@ -8,9 +8,14 @@ Personal resume and portfolio website. Stack: Next.js (App Router), React, TypeS
 
 ## Workflow
 
-- Never work directly on `main`. Create a dedicated feature branch for each issue.
+Follow [`CONTRIBUTING.md`](CONTRIBUTING.md) for issues, branches, commits and pull requests. The essentials:
+
+- Never work directly on `main`. Create a dedicated branch for each issue, named `<type>/<issue-number>-short-description`, from the latest `main`.
 - Read the relevant GitHub issue before implementing it, and implement only its scope. Do not start unrelated features.
-- Do not commit, push, merge, close GitHub issues or create pull requests without explicit approval from the repository owner.
+- Once the repository owner has asked for an issue to be implemented, you may commit, push the branch and open its pull request. Use Conventional Commits and the pull request template.
+- Never merge a pull request without the owner's explicit approval of that pull request, and never push to `main`.
+- Work on an issue only when the issues that block it are closed. When everything left is blocked by a review, stop and say so.
+- One issue per pull request. Open a new issue for unrelated problems you find.
 - Preserve existing files and unrelated changes.
 - Use English for code, comments, documentation, branch names and commit messages.
 

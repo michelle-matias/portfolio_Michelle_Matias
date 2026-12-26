@@ -1,32 +1,47 @@
-## Summary
+<!-- Title: [Category] Concise description of the implementation (#issue-number) -->
+
+## Overview
 
 <!-- What does this pull request do, and why? -->
 
-## Related issue
+## Related Issue
 
-<!-- Link the issue, for example: Closes #123 -->
+Closes #
 
-## Changes
+## Changes Implemented
+
+<!-- Primary changes, new or updated components, and architectural decisions. -->
 
 -
 
-## Verification
+## Design & UI Changes
 
-- [ ] `npm run lint`
-- [ ] `npm run format:check`
-- [ ] `npm run typecheck`
-- [ ] `npm run build`
-- [ ] Checked manually in the browser (if the change is visible)
-
-## Checklist
-
-- [ ] The change stays within the scope of the linked issue
-- [ ] Code, comments and documentation are in English
-- [ ] No design values are hardcoded outside the design tokens
-- [ ] Layout is responsive and accessible (semantic HTML, keyboard and screen reader considered)
-- [ ] No secrets, credentials or invented personal information are included
-- [ ] Documentation is updated if needed (`README.md`, `AGENTS.md`, `DESIGN.md` notes)
+<!-- Visual changes and how they follow the design system, or "None". -->
 
 ## Screenshots
 
-<!-- Add before/after screenshots for UI changes, or remove this section. -->
+<!-- Before and after, on desktop and mobile. Store them in docs/screenshots/<issue>/. Write "Not applicable" if nothing visible changes. -->
+
+## Testing & Validation
+
+<!-- The checks you ran and their actual results. -->
+
+## Checklist
+
+<!-- Tick an item only after verifying it. If it does not apply, leave it unticked and say why. -->
+
+- [ ] Implementation meets the issue's acceptance criteria.
+- [ ] Existing functionality remains intact.
+- [ ] Design system guidelines are followed, with no design values outside the tokens.
+- [ ] Desktop and mobile layouts have been verified where applicable.
+- [ ] Accessibility has been considered (semantic HTML, keyboard and screen reader).
+- [ ] Linting and the format check pass.
+- [ ] Type checking passes.
+- [ ] Relevant automated tests pass.
+- [ ] Production build passes.
+- [ ] Documentation has been updated where necessary.
+- [ ] No unrelated changes, exposed secrets or invented personal information are included.
+
+## Additional Notes
+
+<!-- Limitations, known issues, decisions and follow-up work. -->
