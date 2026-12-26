@@ -2,25 +2,12 @@ import Link from "next/link";
 import { interfaceText } from "@/content/interface";
 import { profile } from "@/content/profile";
 import { getNavigation } from "@/lib/getNavigation";
+import { getProfessionalLinks } from "@/lib/getProfessionalLinks";
 import { localize, type Locale } from "@/lib/i18n";
 import type { ProfileLinks } from "@/types/content";
 
 const linkClasses =
   "inline-block py-1 underline-offset-4 enabled-hover:underline";
-
-/** Only the links the owner has provided. */
-function getProfessionalLinks(
-  { github, linkedin, email }: ProfileLinks,
-  emailLabel: string,
-) {
-  return [
-    { label: "GitHub", href: github },
-    { label: "LinkedIn", href: linkedin },
-    { label: emailLabel, href: email && `mailto:${email}` },
-  ].filter((link): link is { label: string; href: string } =>
-    Boolean(link.href),
-  );
-}
 
 type FooterProps = { locale: Locale; links?: ProfileLinks };
 

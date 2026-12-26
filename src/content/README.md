@@ -9,6 +9,7 @@ All text of the site lives here, separate from the components. The types are in 
 | `navigation.ts` | The main links for the header and footer                   |
 | `resume.ts`     | Education, experience, certifications and spoken languages |
 | `skills.ts`     | Technical and soft skills                                  |
+| `pages/`        | Text that appears on one page only                         |
 | `projects.ts`   | Projects and their case studies                            |
 
 ## Rules

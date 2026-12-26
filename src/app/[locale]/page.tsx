@@ -1,13 +1,8 @@
-import { PagePlaceholder } from "@/components/ui/PagePlaceholder";
+import { HomeHero } from "@/components/pages/HomeHero";
 import { getPageText } from "@/lib/getPageText";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
-  const { text } = await getPageText(params);
+  const { locale } = await getPageText(params);
 
-  return (
-    <PagePlaceholder
-      title={text.pageTitles.home}
-      description={text.pagePlaceholder}
-    />
-  );
+  return <HomeHero locale={locale} />;
 }

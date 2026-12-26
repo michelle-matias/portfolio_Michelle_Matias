@@ -1,14 +1,9 @@
+/// <reference types="vite/client" />
 import { render, screen } from "@testing-library/react";
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LanguageSwitch } from "@/components/layout/LanguageSwitch";
 import { SiteShell } from "@/components/layout/SiteShell";
-import { interfaceText } from "@/content/interface";
-import { navigation } from "@/content/navigation";
-import { profile } from "@/content/profile";
-import { projects } from "@/content/projects";
-import * as resume from "@/content/resume";
-import { skills } from "@/content/skills";
 import {
   addLocale,
   getPreferredLocale,
@@ -45,14 +40,8 @@ function findIncompleteTexts(value: unknown, path: string): string[] {
 
 describe("translations", () => {
   it("exist for every text of the site", () => {
-    const content = {
-      interfaceText,
-      navigation,
-      profile,
-      projects,
-      resume,
-      skills,
-    };
+    const content = import.meta.glob("../src/content/**/*.ts", { eager: true });
+    expect(Object.keys(content)).not.toHaveLength(0);
     expect(findIncompleteTexts({ ...content }, "content")).toEqual([]);
   });
 

@@ -22,6 +22,10 @@ export type Profile = {
   /** Professional title, shown next to the name. */
   title: Text;
   summary: Text;
+  /** Current availability, for example for an internship. */
+  availability?: Text;
+  /** Portrait for the Home page. A monogram takes its place until then. */
+  photo?: Omit<ProjectImage, "caption">;
   links: ProfileLinks;
 };
 
