@@ -72,7 +72,7 @@ The site is then available at <http://localhost:3000>.
 │   │   ├── layout/              # Shared layout components
 │   │   ├── pages/               # Page-specific components
 │   │   └── ui/                  # Reusable UI components
-│   ├── content/                 # Structured content and project data
+│   ├── content/                 # Site content; see its README for the rules
 │   ├── lib/                     # Utility functions
 │   ├── styles/                  # Design tokens
 │   └── types/                   # Type definitions
