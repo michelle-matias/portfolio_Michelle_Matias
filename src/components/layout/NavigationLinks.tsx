@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navigation } from "@/content/navigation";
+import type { NavigationItem } from "@/lib/getNavigation";
 import { isCurrentSection } from "@/lib/isCurrentSection";
 import { joinClasses } from "@/lib/joinClasses";
 
 type NavigationLinksProps = {
+  links: NavigationItem[];
   listClassName: string;
   linkClassName: string;
   onNavigate?: () => void;
@@ -14,6 +15,7 @@ type NavigationLinksProps = {
 
 /** The main links, with the current one marked visually and for screen readers. */
 export function NavigationLinks({
+  links,
   listClassName,
   linkClassName,
   onNavigate,
@@ -22,7 +24,7 @@ export function NavigationLinks({
 
   return (
     <ul className={listClassName}>
-      {navigation.map(({ label, href }) => {
+      {links.map(({ label, href }) => {
         const isCurrent = isCurrentSection(href, pathname);
 
         return (

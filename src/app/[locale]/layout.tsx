@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { profile } from "@/content/profile";
+import { getPageText } from "@/lib/getPageText";
+import { languageTags, locales } from "@/lib/i18n";
 import { themeScript } from "@/lib/theme";
-import "./globals.css";
+import "../globals.css";
 
 const playfairDisplay = Playfair_Display({
   variable: "--font-playfair-display",
@@ -20,18 +23,29 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "Michelle Matias — Portfolio",
-    template: "%s | Michelle Matias",
-  },
-  description: "Personal resume and portfolio website.",
-};
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { text } = await getPageText(params);
+  return {
+    title: { default: text.siteTitle, template: `%s | ${profile.name}` },
+    description: text.siteDescription,
+  };
+}
+
+export default async function RootLayout({
+  children,
+  params,
+}: LayoutProps<"/[locale]">) {
+  const { locale } = await getPageText(params);
+
   return (
     <html
-      lang="en"
+      lang={languageTags[locale]}
       // The theme script changes this element before React starts.
       suppressHydrationWarning
       className={`${playfairDisplay.variable} ${inter.variable} ${jetbrainsMono.variable}`}
@@ -40,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="antialiased">
-        <SiteShell>{children}</SiteShell>
+        <SiteShell locale={locale}>{children}</SiteShell>
       </body>
     </html>
   );

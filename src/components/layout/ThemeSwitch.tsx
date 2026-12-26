@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 import { IconButton } from "@/components/ui/IconButton";
 import { getTheme, saveTheme, subscribeToTheme } from "@/lib/theme";
 
-export function ThemeSwitch() {
+export function ThemeSwitch({ label }: { label: string }) {
   const theme = useSyncExternalStore(
     subscribeToTheme,
     getTheme,
@@ -16,7 +16,7 @@ export function ThemeSwitch() {
   return (
     <IconButton
       icon={isDark ? Sun : Moon}
-      label="Dark theme"
+      label={label}
       aria-pressed={isDark}
       onClick={() => saveTheme(isDark ? "light" : "dark")}
     />
