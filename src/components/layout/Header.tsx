@@ -2,6 +2,7 @@ import Link from "next/link";
 import { profile } from "@/content/profile";
 import { MobileMenu } from "./MobileMenu";
 import { NavigationLinks } from "./NavigationLinks";
+import { ThemeSwitch } from "./ThemeSwitch";
 
 export function Header() {
   return (
@@ -10,13 +11,16 @@ export function Header() {
         <Link href="/" className="rounded-sm font-display text-headline-sm">
           {profile.name}
         </Link>
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="ml-auto hidden lg:block">
           <NavigationLinks
             listClassName="flex gap-1"
             linkClassName="px-4 py-2 text-button"
           />
         </nav>
-        <MobileMenu />
+        <div className="flex items-center">
+          <ThemeSwitch />
+          <MobileMenu />
+        </div>
       </div>
     </header>
   );
