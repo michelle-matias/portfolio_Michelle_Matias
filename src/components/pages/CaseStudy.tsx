@@ -13,6 +13,7 @@ import { addLocale, localize, type Locale } from "@/lib/i18n";
 import { joinClasses } from "@/lib/joinClasses";
 import { getNeighbouringProjects } from "@/lib/projects";
 import type { Project } from "@/types/content";
+import { ScreenshotGallery } from "./ScreenshotGallery";
 
 function TextList({ items }: { items: string[] }) {
   return (
@@ -112,6 +113,16 @@ export function CaseStudy({
               </Card>
             ))}
           </ul>
+        </SplitSection>
+      )}
+
+      {caseStudy.screenshots.length > 0 && (
+        <SplitSection id="screenshots" title={text.screenshots}>
+          <ScreenshotGallery
+            screenshots={caseStudy.screenshots}
+            enlargeLabel={text.enlarge}
+            closeLabel={text.closeImage}
+          />
         </SplitSection>
       )}
 
