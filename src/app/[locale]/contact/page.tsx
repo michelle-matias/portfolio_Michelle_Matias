@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PagePlaceholder } from "@/components/ui/PagePlaceholder";
+import { ContactOverview } from "@/components/pages/ContactOverview";
 import { getPageText } from "@/lib/getPageText";
 
 export async function generateMetadata({
@@ -12,12 +12,7 @@ export async function generateMetadata({
 export default async function ContactPage({
   params,
 }: PageProps<"/[locale]/contact">) {
-  const { text } = await getPageText(params);
+  const { locale } = await getPageText(params);
 
-  return (
-    <PagePlaceholder
-      title={text.pageTitles.contact}
-      description={text.pagePlaceholder}
-    />
-  );
+  return <ContactOverview locale={locale} />;
 }

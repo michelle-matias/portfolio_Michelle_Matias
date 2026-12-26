@@ -20,7 +20,7 @@ const pages: [string, Page, string, string][] = [
   ["/skills", SkillsPage, "Technical Skills", "Competências técnicas"],
   ["/projects", ProjectsPage, "Projects", "Projetos"],
   ["/resume", ResumePage, "Résumé", "Currículo"],
-  ["/contact", ContactPage, "Contact", "Contacto"],
+  ["/contact", ContactPage, "Let's talk", "Vamos conversar"],
 ];
 
 const renderPage = async (Page: Page, locale: string) =>
