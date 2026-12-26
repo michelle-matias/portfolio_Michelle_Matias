@@ -1,3 +1,5 @@
+import type { Text } from "@/lib/i18n";
+
 /** Text of the About page. The story and the quote are the owner's own. */
 export const aboutPageText = {
   label: { en: "About me", pt: "Sobre mim" },
@@ -30,4 +32,54 @@ export const aboutPageText = {
     en: "Programming, databases and the web",
     pt: "Programação, bases de dados e web",
   },
+};
+
+type AboutItem = { title: Text; description: Text };
+
+/** Based on the professional summary in the owner's résumé. */
+const values: AboutItem[] = [
+  {
+    title: { en: "Teamwork", pt: "Trabalho em equipa" },
+    description: {
+      en: "I value working with others, with clear communication and accountability.",
+      pt: "Valorizo o trabalho com outras pessoas, com comunicação clara e sentido de compromisso.",
+    },
+  },
+  {
+    title: { en: "Always learning", pt: "Aprender sempre" },
+    description: {
+      en: "I am motivated to keep learning, and I pick up new technologies quickly.",
+      pt: "Tenho motivação para continuar a aprender e adapto-me depressa a novas tecnologias.",
+    },
+  },
+  {
+    title: { en: "People first", pt: "As pessoas primeiro" },
+    description: {
+      en: "Years of serving customers taught me to focus on what people need.",
+      pt: "Os anos de contacto com clientes ensinaram-me a focar-me no que as pessoas precisam.",
+    },
+  },
+];
+
+/** Not provided by the owner yet. The page hides this section until then. */
+const interests: AboutItem[] = [];
+
+/** Not provided by the owner yet. The page hides this section until then. */
+const ambitions: Text[] = [];
+
+export const aboutStoryText = {
+  education: { en: "Academic journey", pt: "Percurso académico" },
+  professional: { en: "Professional background", pt: "Percurso profissional" },
+  valuesTitle: { en: "What I value", pt: "O que valorizo" },
+  values,
+  interestsTitle: { en: "Outside of work", pt: "Fora do trabalho" },
+  interests,
+  ambitionsTitle: { en: "Where I'm heading", pt: "Para onde vou" },
+  ambitions,
+  closingTitle: {
+    en: "Would you like to know more?",
+    pt: "Quer saber mais?",
+  },
+  contactLink: { en: "Get in touch", pt: "Entrar em contacto" },
+  resumeLink: { en: "View Résumé", pt: "Ver currículo" },
 };

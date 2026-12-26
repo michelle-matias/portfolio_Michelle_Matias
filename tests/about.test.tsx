@@ -1,6 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { AboutIntroduction } from "@/components/pages/AboutIntroduction";
+import { AboutStory } from "@/components/pages/AboutStory";
+import { aboutStoryText } from "@/content/pages/about";
 import { profile } from "@/content/profile";
 
 describe("AboutIntroduction", () => {
@@ -42,5 +44,60 @@ describe("AboutIntroduction", () => {
     expect(
       screen.getByRole("img", { name: "Sample portrait" }),
     ).toBeInTheDocument();
+  });
+});
+
+describe("AboutStory", () => {
+  const sections = () =>
+    screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+
+  it("hides the sections without content", () => {
+    render(
+      <AboutStory
+        locale="en"
+        content={{ ...aboutStoryText, interests: [], ambitions: [] }}
+      />,
+    );
+    expect(sections()).toEqual([
+      "Academic journey",
+      "Professional background",
+      "What I value",
+      "Would you like to know more?",
+    ]);
+  });
+
+  it("shows interests and ambitions once they are provided", () => {
+    const sample = { en: "Sample", pt: "Exemplo" };
+    render(
+      <AboutStory
+        locale="pt"
+        content={{
+          ...aboutStoryText,
+          interests: [{ title: sample, description: sample }],
+          ambitions: [sample],
+        }}
+      />,
+    );
+    expect(sections()).toEqual([
+      "Percurso académico",
+      "Percurso profissional",
+      "O que valorizo",
+      "Fora do trabalho",
+      "Para onde vou",
+      "Quer saber mais?",
+    ]);
+  });
+
+  it("takes the journey from the résumé and closes with two links", () => {
+    render(<AboutStory locale="en" />);
+    expect(screen.getByText("2019 – 2021")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Get in touch" })).toHaveAttribute(
+      "href",
+      "/en/contact",
+    );
+    expect(screen.getByRole("link", { name: "View Résumé" })).toHaveAttribute(
+      "href",
+      "/en/resume",
+    );
   });
 });
