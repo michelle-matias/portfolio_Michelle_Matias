@@ -101,7 +101,7 @@ This repository contains the project foundation only:
 - Routes render placeholder content (`src/components/ui/PagePlaceholder.tsx`), to be replaced page by page.
 - Design tokens and shared UI components are in place, but no page uses the components yet.
 - There is no favicon yet. The default Next.js favicon was removed and a project favicon is a future task.
-- Language switching (English and Portuguese, pt-PT) and dark mode are not implemented.
+- Language switching (English and Portuguese, pt-PT) is not implemented.
 
 ## Testing
 

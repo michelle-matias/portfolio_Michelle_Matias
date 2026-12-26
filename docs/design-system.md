@@ -10,7 +10,7 @@
 | Roles   | `--role-accent`     | Only in custom CSS    |
 | Theme   | `bg-accent` (class) | Yes                   |
 
-Components ask for a role, such as "accent" or "muted text", and never for a colour. A theme can then change every page by overriding the roles.
+Components ask for a role, such as "accent" or "muted text", and never for a colour. Each role holds a light and a dark value, so components work in both themes without extra styling.
 
 Tailwind's own colours, fonts, type sizes, radii, shadows and breakpoints are removed. A class such as `bg-pink-200` or `text-xl` therefore does nothing.
 
@@ -36,6 +36,15 @@ Contrast is measured on the ivory canvas. Normal text needs 4.5:1, and control b
 | `text-error`                           | Errors                              | 6.06:1   |
 
 Never use colour as the only way to show a state.
+
+The contrast values above are for the light theme. `tests/contrast.test.ts` checks the main combinations in both themes.
+
+### Dark theme
+
+- Write a role with `light-dark(<light>, <dark>)`, both in `tokens.css`. Use the same value for both only when it works on both backgrounds.
+- The site follows the system setting until the visitor uses the switch in the header. The choice is saved in the browser.
+- `src/lib/theme.ts` sets `data-theme` on `<html>` before the first paint. Do not read the theme in components to choose colours.
+- Check every new component in both themes.
 
 ## Typography
 
@@ -120,4 +129,5 @@ For hover styles on controls, use `enabled-hover:` instead of `hover:`, so that 
 1. Check that no existing role fits.
 2. Add the value to `:root` as a role, then expose it in `@theme`.
 3. Check the contrast of every combination it is used in.
-4. Update `DESIGN.md` and this guide in the same pull request. Changes to the visual identity need the owner's approval.
+4. Add the combination to `tests/contrast.test.ts`.
+5. Update `DESIGN.md` and this guide in the same pull request. Changes to the visual identity need the owner's approval.

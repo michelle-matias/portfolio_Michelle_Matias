@@ -119,6 +119,24 @@ The palette relies on warm, tinted surfaces rather than pure grays or stark whit
 - **Neutral Foreground (`#302832`)**: Dark plum; replaces harsh carbon black to anchor typography with deep editorial contrast while maintaining chromatic harmony.
 - **Surface Elevation Containers**: Tinted glass layers derived from Ivory and Blush (`rgba(250, 247, 245, 0.75)` and `rgba(238, 216, 223, 0.35)`) for cards and floating bars.
 
+### Dark theme
+The dark theme keeps the same warmth by building on Dark plum instead of neutral grey or black.
+
+| Role | Light | Dark |
+| --- | --- | --- |
+| Canvas | `#FAF7F5` | `#231D25` |
+| Surface (cards) | `#FFFFFF` | `#302832` |
+| Strong surface and hairlines | `#EED8DF` | `#4A3B47` |
+| Inverse surface (footer) | `#302832` | `#18131A` |
+| Text | `#302832` | `#FAF7F5` |
+| Muted text | `#665A66` | `#CBBCC6` |
+| Accent | `#79576C` | `#DDB4C4` |
+| Accent on hover, focus outline | `#302832`, `#79576C` | `#EED8DF` |
+| Text on accent | `#FAF7F5` | `#302832` |
+| Decorative | `#B88B9D` | `#B88B9D` |
+| Control border | `#9E7185` | `#9E7F90` |
+| Success, warning, error | `#2F6B4F`, `#8A5300`, `#BA1A1A` | `#8FD0AE`, `#E9B872`, `#FFB4AB` |
+
 ## Typography
 Typographic hierarchy is built around an intentional three-way pairing:
 
