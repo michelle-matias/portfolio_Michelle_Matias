@@ -27,7 +27,6 @@ export const interfaceText = {
     email: { en: "Email", pt: "Email" },
   },
   pageTitles: {
-    home: { en: "Home", pt: "Início" },
     about: { en: "About Me", pt: "Sobre mim" },
     skills: { en: "Technical Skills", pt: "Competências técnicas" },
     projects: { en: "Projects", pt: "Projetos" },
