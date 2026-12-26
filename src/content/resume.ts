@@ -27,7 +27,7 @@ export const education: Education[] = [
     id: "television-production",
     title: {
       en: "CTeSP in Television Production and Realization",
-      pt: "CTeSP em Produção e Realização Televisiva",
+      pt: "CTeSP em Realização e Produção Televisiva",
     },
     institution: {
       en: "Polytechnic Institute of Tomar",
