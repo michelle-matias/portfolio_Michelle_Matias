@@ -16,7 +16,7 @@ type Page = (props: PageProps) => Promise<ReactElement>;
 
 const pages: [string, Page, string, string][] = [
   ["/", HomePage, "software development", "desenvolvimento de software"],
-  ["/about", AboutPage, "About Me", "Sobre mim"],
+  ["/about", AboutPage, "a new challenge", "um novo desafio"],
   ["/skills", SkillsPage, "Technical Skills", "Competências técnicas"],
   ["/projects", ProjectsPage, "Projects", "Projetos"],
   ["/resume", ResumePage, "Résumé", "Currículo"],
