@@ -61,6 +61,8 @@ The site is then available at <http://localhost:3000>.
 
 `<locale>` is `en` or `pt`.
 
+Unknown addresses show `not-found.tsx` with a 404 status, and unexpected errors show `error.tsx`, both in `src/app/[locale]/`. `src/app/global-not-found.tsx` covers addresses without a language, such as a missing file. It needs the experimental `globalNotFound` option in `next.config.ts`.
+
 ## Languages
 
 The site is in English and European Portuguese (`pt-PT`). It follows the internationalisation guide of Next.js, without an extra library:

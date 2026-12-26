@@ -46,6 +46,13 @@ export function subscribeToTheme(onChange: () => void) {
       ? "dark"
       : "light";
   }
+
+  // Next.js renders 404 pages in the browser, where `themeScript` does not run.
+  if (!document.documentElement.dataset.theme) {
+    const saved = readSavedTheme();
+    if (saved) document.documentElement.dataset.theme = saved;
+    else followSystem();
+  }
   systemTheme.addEventListener("change", followSystem);
 
   return () => {

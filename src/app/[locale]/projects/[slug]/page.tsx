@@ -7,8 +7,6 @@ import { localize } from "@/lib/i18n";
 import { getProjectBySlug } from "@/lib/projects";
 
 /** Every published project is prerendered. Other addresses return a 404. */
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }
