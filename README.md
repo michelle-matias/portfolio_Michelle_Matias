@@ -49,15 +49,27 @@ The site is then available at <http://localhost:3000>.
 
 ## Routes
 
-| Path               | Page               |
-| ------------------ | ------------------ |
-| `/`                | Home               |
-| `/about`           | About Me           |
-| `/skills`          | Technical Skills   |
-| `/projects`        | Projects           |
-| `/projects/[slug]` | Project Case Study |
-| `/resume`          | Resume             |
-| `/contact`         | Contact            |
+| Path                        | Page               |
+| --------------------------- | ------------------ |
+| `/<locale>`                 | Home               |
+| `/<locale>/about`           | About Me           |
+| `/<locale>/skills`          | Technical Skills   |
+| `/<locale>/projects`        | Projects           |
+| `/<locale>/projects/[slug]` | Project Case Study |
+| `/<locale>/resume`          | Résumé             |
+| `/<locale>/contact`         | Contact            |
+
+`<locale>` is `en` or `pt`.
+
+## Languages
+
+The site is in English and European Portuguese (`pt-PT`). It follows the internationalisation guide of Next.js, without an extra library:
+
+- Every page is inside `src/app/[locale]/`, so each language has its own address and is prerendered.
+- `src/proxy.ts` sends an address without a language, such as `/about`, to the language the browser prefers, or else to English.
+- Each text is written once per language, side by side: `{ en: "Projects", pt: "Projetos" }`. This keeps dates and links in one place, and a missing translation is a type error.
+- `localize(value, locale)` from `src/lib/i18n.ts` reads content in one language. Pages get the language and the interface text from `getPageText(params)`.
+- The page names in the address are the same in both languages, so the language switch only changes the first part.
 
 ## Project structure
 
@@ -101,7 +113,7 @@ This repository contains the project foundation only:
 - Routes render placeholder content (`src/components/ui/PagePlaceholder.tsx`), to be replaced page by page.
 - Design tokens and shared UI components are in place, but no page uses the components yet.
 - There is no favicon yet. The default Next.js favicon was removed and a project favicon is a future task.
-- Language switching (English and Portuguese, pt-PT) is not implemented.
+- The Portuguese text is a first version that the owner still has to review.
 
 ## Testing
 

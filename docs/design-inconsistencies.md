@@ -55,5 +55,5 @@ Spacing, breakpoints and typography are consistent between the front-matter and 
 ## Follow-up
 
 - Navigation and footer labels: #22 and #23.
-- Language switch, in English and Portuguese: #44.
+- Language switch: resolved in #44, with English and Portuguese instead of the EN / FR of the mockups.
 - Dark palette and theme switch: resolved in #45. The palette is in `DESIGN.md`.
