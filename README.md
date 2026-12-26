@@ -13,12 +13,13 @@ Personal resume and portfolio website showcasing technical skills, academic back
 | Styling   | Tailwind CSS v4 (CSS-first configuration)             |
 | Icons     | Lucide React                                          |
 | Quality   | ESLint, Prettier (with Tailwind class sorting)        |
+| Testing   | Vitest, React Testing Library and GitHub Actions      |
 | Tooling   | npm, Git and GitHub                                   |
 | Typefaces | Playfair Display, Inter, JetBrains Mono (`next/font`) |
 
 ## Prerequisites
 
-- Node.js 20.9 or newer (Node 22 LTS recommended)
+- Node.js 22.12 or newer
 - npm 10 or newer
 
 ## Installation
@@ -43,6 +44,8 @@ The site is then available at <http://localhost:3000>.
 | `npm run format`       | Format all files with Prettier                       |
 | `npm run format:check` | Check formatting without changing files              |
 | `npm run typecheck`    | Generate route types and run the TypeScript compiler |
+| `npm run test`         | Run the tests once                                   |
+| `npm run test:watch`   | Run the tests again after every change               |
 
 ## Routes
 
@@ -61,6 +64,7 @@ The site is then available at <http://localhost:3000>.
 ```text
 .
 ├── .github/
+│   ├── workflows/ci.yml         # Checks that run on every pull request
 │   └── pull_request_template.md
 ├── docs/
 │   ├── design/                  # Page mockups (visual references)
@@ -76,7 +80,7 @@ The site is then available at <http://localhost:3000>.
 │   ├── lib/                     # Utility functions
 │   ├── styles/                  # Design tokens
 │   └── types/                   # Type definitions
-├── tests/                       # Tests (framework added in a later issue)
+├── tests/                       # Unit and component tests
 ├── AGENTS.md                    # Shared rules for AI coding assistants
 ├── CLAUDE.md                    # Claude Code-specific instructions
 └── DESIGN.md                    # Official design specification
@@ -93,8 +97,13 @@ This repository contains the project foundation only:
 - Routes render placeholder content (`src/components/ui/PagePlaceholder.tsx`), to be replaced page by page.
 - Design tokens, global styles and UI components are not implemented yet; only the font families are wired (`src/styles/tokens.css`).
 - There is no favicon yet. The default Next.js favicon was removed and a project favicon is a future task.
-- No testing framework is installed; `tests/` is a placeholder.
 - Language switching (English and Portuguese, pt-PT) and dark mode are not implemented.
+
+## Testing
+
+Tests live in `tests/`, in files named `*.test.ts` or `*.test.tsx`. They cover data and components. Async server components are not supported by Vitest, so test the functions and components they use instead.
+
+GitHub Actions runs linting, the format check, type checking, the tests and the production build on every pull request.
 
 ## Development workflow
 
