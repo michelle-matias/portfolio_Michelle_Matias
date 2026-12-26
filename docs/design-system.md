@@ -18,22 +18,22 @@ Tailwind's own colours, fonts, type sizes, radii, shadows and breakpoints are re
 
 Contrast is measured on the ivory canvas. Normal text needs 4.5:1, and control borders need 3:1.
 
-| Classes                                | Purpose                             | Contrast |
-| -------------------------------------- | ----------------------------------- | -------- |
-| `bg-canvas`                            | Page background                     |          |
-| `bg-surface`                           | Cards                               |          |
-| `bg-surface-soft`, `bg-surface-strong` | Soft fills, tags and hover states   |          |
-| `text-text`                            | Main text                           | 13.35:1  |
-| `text-text-muted`                      | Secondary text                      | 6.12:1   |
-| `inverse`, `text-text-inverse`         | Light text on the dark plum plane   | 13.35:1  |
-| `text-accent`, `bg-accent`             | Links, primary buttons, emphasis    | 5.80:1   |
-| `text-on-accent`                       | Text on `bg-accent`                 | 5.80:1   |
-| `bg-decorative`, `border-decorative`   | Decoration only, **never text**     | 2.73:1   |
-| `border-border`                        | Hairlines and card borders          | 1.27:1   |
-| `border-border-control`                | Borders of form fields and controls | 3.82:1   |
-| `text-success`                         | Success messages                    | 5.90:1   |
-| `text-warning`                         | Warnings                            | 5.93:1   |
-| `text-error`                           | Errors                              | 6.06:1   |
+| Classes                                | Purpose                                        | Contrast |
+| -------------------------------------- | ---------------------------------------------- | -------- |
+| `bg-canvas`                            | Page background                                |          |
+| `bg-surface`                           | Cards                                          |          |
+| `bg-surface-soft`, `bg-surface-strong` | Soft fills, tags and hover states              |          |
+| `text-text`                            | Main text                                      | 13.35:1  |
+| `text-text-muted`                      | Secondary text                                 | 6.12:1   |
+| `inverse`, `text-text-inverse`         | Light text on the dark plum plane              | 13.35:1  |
+| `text-accent`, `bg-accent`             | Links, primary buttons, emphasis               | 5.80:1   |
+| `text-on-accent`                       | Text on `bg-accent`                            | 5.80:1   |
+| `bg-decorative`, `border-decorative`   | Decoration. As text only on `inverse` (4.89:1) | 2.73:1   |
+| `border-border`                        | Hairlines and card borders                     | 1.27:1   |
+| `border-border-control`                | Borders of form fields and controls            | 3.82:1   |
+| `text-success`                         | Success messages                               | 5.90:1   |
+| `text-warning`                         | Warnings                                       | 5.93:1   |
+| `text-error`                           | Errors                                         | 6.06:1   |
 
 Never use colour as the only way to show a state.
 
@@ -63,7 +63,7 @@ Never use colour as the only way to show a state.
 
 Write styles for mobile first, then add `md:` from 768px and `lg:` from 1024px.
 
-`SiteShell` in `src/components/layout/` adds the skip link, the header and the `<main>` element around every page. Pages start with their content and never add their own `<main>`. The links come from `src/content/navigation.ts`.
+`SiteShell` in `src/components/layout/` adds the skip link, the header, the `<main>` element and the footer around every page. Pages start with their content and never add their own `<main>`. The links come from `src/content/navigation.ts`.
 
 ## Shape, depth and motion
 
