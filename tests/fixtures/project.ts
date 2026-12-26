@@ -5,14 +5,19 @@ export function createProject(overrides: Partial<Project> = {}): Project {
   return {
     slug: "sample",
     title: "Sample project",
-    category: "Sample category",
+    category: { en: "Sample category", pt: "Categoria de exemplo" },
     date: "2025-10",
-    description: "Sample description.",
+    description: { en: "Sample description.", pt: "Descrição de exemplo." },
     technologies: ["HTML", "CSS"],
     featured: false,
-    cover: { src: "/sample.png", alt: "Sample cover", width: 800, height: 600 },
+    cover: {
+      src: "/sample.png",
+      alt: { en: "Sample cover", pt: "Capa de exemplo" },
+      width: 800,
+      height: 600,
+    },
     caseStudy: {
-      overview: "Sample overview.",
+      overview: { en: "Sample overview.", pt: "Resumo de exemplo." },
       objectives: [],
       functionalities: [],
       contributions: [],
