@@ -33,7 +33,8 @@ Personal resume and portfolio website. Stack: Next.js (App Router), React, TypeS
 - Reuse existing UI components and keep visual consistency across pages.
 - Ensure responsive and accessible layouts.
 - Do not modify the values in `DESIGN.md` without approval. Document any necessary design-system changes.
-- Report conflicting design specifications instead of silently choosing between them. Known conflicts are listed in `docs/design-inconsistencies.md`.
+- Report conflicting design specifications instead of silently choosing between them. Known conflicts and their resolutions are listed in `docs/design-inconsistencies.md`.
+- Read `docs/design-system.md` before styling anything. Tailwind's default colours, type sizes, radii and shadows are removed on purpose.
 
 ## Project structure
 

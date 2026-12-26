@@ -1,8 +1,8 @@
 # Design inconsistencies
 
-Inconsistencies found between `DESIGN.md` (front-matter tokens and prose) and the page mockups in `docs/design/`. They are documented here, not resolved: `DESIGN.md` is kept unchanged, and the resolution belongs to the dedicated design-system issue.
+Inconsistencies found between the original `DESIGN.md` (front-matter tokens and prose) and the page mockups in `docs/design/`, and how each one is resolved.
 
-**Working rule until resolved:** the front-matter tokens in `DESIGN.md` are the preferred reference, because the mockups match them (see "Evidence" below).
+> **Resolution of sections 1 to 3 (#14):** the owner confirmed the palette from the prose: Ivory `#FAF7F5`, Blush pink `#EED8DF`, Dusty rose `#B88B9D`, Mauve `#79576C` and Dark plum `#302832`. The front-matter of `DESIGN.md` now matches it, and the missing tokens are defined in `src/styles/tokens.css`. The mockups are references for layout, not for exact colours. The tables below record the original values.
 
 ## 1. Colours: front-matter vs prose
 
@@ -54,4 +54,6 @@ Spacing, breakpoints and typography are consistent between the front-matter and 
 
 ## Follow-up
 
-Resolve in the design-system issue: confirm the canonical palette, define the missing tokens, decide the footer and navigation labels, and define the dark palette (or defer dark mode) before implementing the language and dark-mode issues.
+- Navigation and footer labels: #22 and #23.
+- Language switch, in English and Portuguese: #44.
+- Dark palette and theme switch: #45.
