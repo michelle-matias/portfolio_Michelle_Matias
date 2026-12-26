@@ -79,6 +79,33 @@ Write styles for mobile first, then add `md:` from 768px and `lg:` from 1024px.
 - **Disabled:** use `disabled` or `aria-disabled="true"`, which are styled globally.
 - **Hover and active:** change the colour role or the shadow, as described in `DESIGN.md`.
 
+## Components
+
+Shared components live in `src/components/ui/`. The comments in each file describe the options.
+
+| Component        | Use it for                                                              |
+| ---------------- | ----------------------------------------------------------------------- |
+| `Button`         | Actions. `variant` is `primary` (default) or `secondary`                |
+| `ButtonLink`     | Navigation that looks like a button, with the same variants             |
+| `IconButton`     | Actions shown only as an icon. `label` is required                      |
+| `Tag`, `TagList` | Technologies. `TagList` needs a `label` for screen readers              |
+| `Badge`          | A short status, such as availability                                    |
+| `SectionHeading` | Page and section titles. Set `level` from the page structure            |
+| `Card`           | White container. Add `interactive` only when it contains a link         |
+| `ArchedImage`    | Portraits and previews. Set the shape with a class such as `aspect-4/5` |
+| `Timeline`       | Education and experience                                                |
+| `CodeSnippet`    | Decoration only, because screen readers skip it                         |
+
+```tsx
+<SectionHeading label="Selected work" title="Projects" />
+<ButtonLink href="/projects">Explore My Projects</ButtonLink>
+<TagList label="Technologies" tags={project.technologies} />
+```
+
+Use one primary button per section, and make the others secondary.
+
+For hover styles on controls, use `enabled-hover:` instead of `hover:`, so that disabled controls do not react.
+
 ## Component styles
 
 - Put reusable components in `src/components/ui/` and style them with the classes above.

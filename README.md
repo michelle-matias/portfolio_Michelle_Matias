@@ -99,7 +99,7 @@ The site is then available at <http://localhost:3000>.
 This repository contains the project foundation only:
 
 - Routes render placeholder content (`src/components/ui/PagePlaceholder.tsx`), to be replaced page by page.
-- Design tokens and global styles are in place, but shared UI components are not implemented yet.
+- Design tokens and shared UI components are in place, but no page uses the components yet.
 - There is no favicon yet. The default Next.js favicon was removed and a project favicon is a future task.
 - Language switching (English and Portuguese, pt-PT) and dark mode are not implemented.
 
