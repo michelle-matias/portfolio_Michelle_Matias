@@ -24,7 +24,7 @@ export type Profile = {
   summary: Text;
   /** Current availability, for example for an internship. */
   availability?: Text;
-  /** Portrait for the Home page. A monogram takes its place until then. */
+  /** Portrait for the Home and About pages. A monogram takes its place until then. */
   photo?: Omit<ProjectImage, "caption">;
   links: ProfileLinks;
 };

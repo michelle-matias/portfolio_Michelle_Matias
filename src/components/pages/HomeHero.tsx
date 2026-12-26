@@ -1,5 +1,4 @@
 import { ArrowRight, FileText, GraduationCap } from "lucide-react";
-import { ArchedImage } from "@/components/ui/ArchedImage";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { CodeSnippet } from "@/components/ui/CodeSnippet";
@@ -9,6 +8,7 @@ import { profile as siteProfile } from "@/content/profile";
 import { getProfessionalLinks } from "@/lib/getProfessionalLinks";
 import { addLocale, localize, type Locale } from "@/lib/i18n";
 import type { Profile } from "@/types/content";
+import { Portrait } from "./Portrait";
 
 /** Decoration only. The same facts are in the text of the page. */
 const snippet = `const michelle = {
@@ -79,26 +79,7 @@ export function HomeHero({ locale, profile = siteProfile }: HomeHeroProps) {
           )}
         </div>
         <div className="relative mx-auto w-full max-w-96 pb-space-xl">
-          {photo ? (
-            <ArchedImage
-              {...photo}
-              preload
-              sizes="(min-width: 28rem) 24rem, 100vw"
-              className="aspect-4/5"
-            />
-          ) : (
-            <div
-              aria-hidden="true"
-              className="flex aspect-4/5 items-center justify-center arch border bg-panel shadow-card"
-            >
-              <span className="font-display text-display text-accent italic">
-                {name
-                  .split(" ")
-                  .map((word) => word[0])
-                  .join("")}
-              </span>
-            </div>
-          )}
+          <Portrait name={name} photo={photo} />
           <div className="absolute top-space-xl right-0 flex max-w-56 items-center gap-space-sm rounded-md border glass p-space-sm shadow-card lg:-right-space-lg">
             <GraduationCap
               aria-hidden="true"
