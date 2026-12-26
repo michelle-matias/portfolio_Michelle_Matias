@@ -1,19 +1,39 @@
-import { PagePlaceholder } from "@/components/ui/PagePlaceholder";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { CaseStudy } from "@/components/pages/CaseStudy";
+import { projects } from "@/content/projects";
 import { getPageText } from "@/lib/getPageText";
+import { localize } from "@/lib/i18n";
+import { getProjectBySlug } from "@/lib/projects";
 
-/**
- * Reusable case study route. Project content will be loaded from
- * `src/content` in the issue that implements the case study template.
- */
-export default async function ProjectCaseStudyPage({
+/** Every published project is prerendered. Other addresses return a 404. */
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return projects.map(({ slug }) => ({ slug }));
+}
+
+type CaseStudyPageProps = PageProps<"/[locale]/projects/[slug]">;
+
+async function getPageProject(params: CaseStudyPageProps["params"]) {
+  const { locale } = await getPageText(params);
+  const project = getProjectBySlug((await params).slug);
+  if (!project) notFound();
+
+  return { locale, project };
+}
+
+export async function generateMetadata({
   params,
-}: PageProps<"/[locale]/projects/[slug]">) {
-  const { text } = await getPageText(params);
+}: CaseStudyPageProps): Promise<Metadata> {
+  const { locale, project } = await getPageProject(params);
+  const { title, description } = localize(project, locale);
 
-  return (
-    <PagePlaceholder
-      title={text.pageTitles.caseStudy}
-      description={text.pagePlaceholder}
-    />
-  );
+  return { title, description };
+}
+
+export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
+  const { locale, project } = await getPageProject(params);
+
+  return <CaseStudy locale={locale} project={project} />;
 }

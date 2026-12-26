@@ -17,6 +17,20 @@ export function getProjectBySlug(
   return projects.find((project) => project.slug === slug);
 }
 
+/** The projects before and after one, in the order of the Projects page. */
+export function getNeighbouringProjects(
+  slug: string,
+  projects: Project[] = allProjects,
+) {
+  const sorted = getProjects(projects);
+  const index = sorted.findIndex((project) => project.slug === slug);
+
+  return {
+    previous: index > 0 ? sorted[index - 1] : undefined,
+    next: index >= 0 ? sorted[index + 1] : undefined,
+  };
+}
+
 /** The newest projects marked as featured. */
 export function getFeaturedProjects(
   limit = 2,

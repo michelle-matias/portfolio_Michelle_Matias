@@ -31,7 +31,6 @@ export const interfaceText = {
     about: { en: "About Me", pt: "Sobre mim" },
     skills: { en: "Technical Skills", pt: "Competências técnicas" },
     projects: { en: "Projects", pt: "Projetos" },
-    caseStudy: { en: "Project Case Study", pt: "Estudo de caso" },
     resume: { en: "Résumé", pt: "Currículo" },
     contact: { en: "Contact", pt: "Contacto" },
   },
