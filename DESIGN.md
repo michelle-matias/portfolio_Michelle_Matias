@@ -1,53 +1,28 @@
 ---
 name: Editorial Dev
 colors:
-  surface: '#fff7fb'
-  surface-dim: '#e4d6e3'
-  surface-bright: '#fff7fb'
-  surface-container-lowest: '#ffffff'
-  surface-container-low: '#feeffd'
-  surface-container: '#f8eaf7'
-  surface-container-high: '#f2e4f2'
-  surface-container-highest: '#ecdeec'
-  on-surface: '#201922'
-  on-surface-variant: '#4e4449'
-  inverse-surface: '#362e38'
-  inverse-on-surface: '#fbecfa'
-  outline: '#807479'
-  outline-variant: '#d1c3c9'
-  surface-tint: '#765469'
-  primary: '#5f4054'
-  on-primary: '#ffffff'
-  primary-container: '#79576c'
-  on-primary-container: '#fdd1ea'
-  inverse-primary: '#e5bbd3'
-  secondary: '#7a5364'
-  on-secondary: '#ffffff'
-  secondary-container: '#ffcce0'
-  on-secondary-container: '#7b5464'
-  tertiary: '#55454b'
-  on-tertiary: '#ffffff'
-  tertiary-container: '#6d5d63'
-  on-tertiary-container: '#edd8de'
-  error: '#ba1a1a'
-  on-error: '#ffffff'
-  error-container: '#ffdad6'
-  on-error-container: '#93000a'
-  primary-fixed: '#ffd8ed'
-  primary-fixed-dim: '#e5bbd3'
-  on-primary-fixed: '#2c1324'
-  on-primary-fixed-variant: '#5c3d51'
-  secondary-fixed: '#ffd8e6'
-  secondary-fixed-dim: '#eab9cc'
-  on-secondary-fixed: '#2f1220'
-  on-secondary-fixed-variant: '#603c4c'
-  tertiary-fixed: '#f3dde4'
-  tertiary-fixed-dim: '#d6c1c8'
-  on-tertiary-fixed: '#24181d'
-  on-tertiary-fixed-variant: '#524348'
-  background: '#fff7fb'
-  on-background: '#201922'
-  surface-variant: '#ecdeec'
+  ivory: '#FAF7F5'
+  blush: '#EED8DF'
+  dusty-rose: '#B88B9D'
+  mauve: '#79576C'
+  dark-plum: '#302832'
+  canvas: '#FAF7F5'
+  surface: '#FFFFFF'
+  surface-strong: '#EED8DF'
+  surface-inverse: '#302832'
+  text: '#302832'
+  text-muted: '#665A66'
+  text-inverse: '#FAF7F5'
+  accent: '#79576C'
+  accent-hover: '#302832'
+  on-accent: '#FAF7F5'
+  decorative: '#B88B9D'
+  border: '#EED8DF'
+  border-control: '#9E7185'
+  focus: '#79576C'
+  success: '#2F6B4F'
+  warning: '#8A5300'
+  error: '#BA1A1A'
 typography:
   display-hero:
     fontFamily: Playfair Display
@@ -139,7 +114,7 @@ The palette relies on warm, tinted surfaces rather than pure grays or stark whit
 
 - **Background Canvas**: Ivory (`#FAF7F5`) serves as the foundational surface layer.
 - **Primary Accent (`#79576C`)**: Mauve; used for primary actions, prominent labels, active navigation states, and headline emphasis.
-- **Secondary Accent (`#B88B9D`)**: Dusty rose; handles hover states, secondary highlights, decorative lines, and soft structural frames.
+- **Secondary Accent (`#B88B9D`)**: Dusty rose; handles hover states, secondary highlights, decorative lines, and soft structural frames. On light surfaces it is decorative only, because its contrast with Ivory is 2.73:1.
 - **Tertiary Accent (`#EED8DF`)**: Blush pink; provides soft container fills, pill tag backgrounds, glass highlights, and subtle borders.
 - **Neutral Foreground (`#302832`)**: Dark plum; replaces harsh carbon black to anchor typography with deep editorial contrast while maintaining chromatic harmony.
 - **Surface Elevation Containers**: Tinted glass layers derived from Ivory and Blush (`rgba(250, 247, 245, 0.75)` and `rgba(238, 216, 223, 0.35)`) for cards and floating bars.
@@ -186,7 +161,7 @@ The shape language marries organic softness with architectural curves.
 - **Résumé Experience Timeline**: Minimalist vertical rule (`1px` in `#EED8DF`) connecting items. Company and role titles set in Playfair Display, dates and tech stacks formatted in JetBrains Mono pill tags.
 
 ### Inputs & Forms
-- **Contact Inputs**: Rounded-full pill inputs for single-line text; 1.5rem rounded corners for message textareas. Ivory background with a `1px` border of `#EED8DF`. When focused, border transitions to Mauve (`#79576C`) with a glowing `0 0 0 3px rgba(184, 139, 157, 0.2)` ring.
+- **Contact Inputs**: Rounded-full pill inputs for single-line text; 1.5rem rounded corners for message textareas. Ivory background with a `1px` border of `#9E7185`, a darker rose that meets the 3:1 contrast required for form controls. When focused, border transitions to Mauve (`#79576C`) with a solid `2px` Mauve outline and a soft rose glow.
 
 ### Checkboxes & Radio Controls
 - **Selection Elements**: Custom rounded indicators; checked state fills with Mauve (`#79576C`) featuring a crisp Ivory check icon or inner radio dot.

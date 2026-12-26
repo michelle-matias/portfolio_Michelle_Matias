@@ -64,7 +64,9 @@ The site is then available at <http://localhost:3000>.
 │   └── pull_request_template.md
 ├── docs/
 │   ├── design/                  # Page mockups (visual references)
-│   └── design-inconsistencies.md
+│   ├── design-inconsistencies.md
+│   ├── design-system.md         # How to use the design tokens
+│   └── screenshots/             # Before and after images for pull requests
 ├── public/                      # Static assets
 ├── src/
 │   ├── app/                     # Application routes, root layout, global styles
@@ -84,14 +86,14 @@ The site is then available at <http://localhost:3000>.
 
 ## Design
 
-`DESIGN.md` is the official design specification and `docs/design/` holds the page mockups. The mockups use placeholder identity content that must not be reused. Known inconsistencies between the design references are tracked in [`docs/design-inconsistencies.md`](docs/design-inconsistencies.md).
+`DESIGN.md` is the official design specification, [`docs/design-system.md`](docs/design-system.md) explains how to use the design tokens, and `docs/design/` holds the page mockups. The mockups use placeholder identity content that must not be reused. Inconsistencies between the design references, and how they were resolved, are recorded in [`docs/design-inconsistencies.md`](docs/design-inconsistencies.md).
 
 ## Current limitations
 
 This repository contains the project foundation only:
 
 - Routes render placeholder content (`src/components/ui/PagePlaceholder.tsx`), to be replaced page by page.
-- Design tokens, global styles and UI components are not implemented yet; only the font families are wired (`src/styles/tokens.css`).
+- Design tokens and global styles are in place, but shared UI components are not implemented yet.
 - There is no favicon yet. The default Next.js favicon was removed and a project favicon is a future task.
 - No testing framework is installed; `tests/` is a placeholder.
 - Language switching (English and Portuguese, pt-PT) and dark mode are not implemented.
