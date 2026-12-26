@@ -4,6 +4,9 @@ export const caseStudyText = {
   overview: { en: "Overview", pt: "Visão geral" },
   objectives: { en: "Objectives", pt: "Objetivos" },
   functionalities: { en: "Main features", pt: "Funcionalidades principais" },
+  screenshots: { en: "Screenshots", pt: "Capturas de ecrã" },
+  enlarge: { en: "Enlarge image", pt: "Ampliar imagem" },
+  closeImage: { en: "Close image", pt: "Fechar imagem" },
   contributions: { en: "My contribution", pt: "O meu contributo" },
   implementation: { en: "How it works", pt: "Como funciona" },
   challenges: {
