@@ -1,21 +1,15 @@
 import { ExternalLink } from "lucide-react";
+import { Suspense } from "react";
 import { ButtonLink } from "@/components/ui/Button";
-import { ProjectCard } from "@/components/ui/ProjectCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { projectsPageText } from "@/content/pages/projects";
 import { profile } from "@/content/profile";
 import { projects as siteProjects } from "@/content/projects";
 import { localize, type Locale } from "@/lib/i18n";
-import { joinClasses } from "@/lib/joinClasses";
 import { getProjects } from "@/lib/projects";
 import type { Project } from "@/types/content";
-
-/** Fits the columns to the number of projects, so that no row looks empty. */
-function getColumnClasses(count: number) {
-  if (count === 1) return "max-w-prose";
-  if (count === 2 || count === 4) return "md:grid-cols-2";
-  return "md:grid-cols-2 lg:grid-cols-3";
-}
+import { ProjectBrowser } from "./ProjectBrowser";
+import { ProjectList } from "./ProjectList";
 
 type ProjectGalleryProps = {
   locale: Locale;
@@ -30,6 +24,15 @@ export function ProjectGallery({
 }: ProjectGalleryProps) {
   const text = localize(projectsPageText, locale);
   const { github } = profile.links;
+  const sortedProjects = getProjects(projects);
+  // Also part of the prerendered page, before the address can be read.
+  const list = (
+    <ProjectList
+      locale={locale}
+      label={text.listLabel}
+      projects={sortedProjects}
+    />
+  );
 
   return (
     <div className="page-container space-y-space-xl page-section">
@@ -39,20 +42,15 @@ export function ProjectGallery({
         title={title}
         description={text.introduction}
       />
-      {projects.length > 0 ? (
-        <ul
-          aria-label={text.listLabel}
-          className={joinClasses(
-            "grid gap-gutter",
-            getColumnClasses(projects.length),
+      {sortedProjects.length > 0 ? (
+        <Suspense fallback={list}>
+          {/* One project needs no filters. */}
+          {sortedProjects.length > 1 ? (
+            <ProjectBrowser locale={locale} projects={sortedProjects} />
+          ) : (
+            list
           )}
-        >
-          {getProjects(projects).map((project) => (
-            <li key={project.slug}>
-              <ProjectCard locale={locale} project={project} headingLevel={2} />
-            </li>
-          ))}
-        </ul>
+        </Suspense>
       ) : (
         <section
           aria-labelledby="no-projects"
