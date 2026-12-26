@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AboutIntroduction } from "@/components/pages/AboutIntroduction";
+import { AboutStory } from "@/components/pages/AboutStory";
 import { getPageText } from "@/lib/getPageText";
 
 export async function generateMetadata({
@@ -14,5 +15,10 @@ export default async function AboutPage({
 }: PageProps<"/[locale]/about">) {
   const { locale } = await getPageText(params);
 
-  return <AboutIntroduction locale={locale} />;
+  return (
+    <>
+      <AboutIntroduction locale={locale} />
+      <AboutStory locale={locale} />
+    </>
+  );
 }
