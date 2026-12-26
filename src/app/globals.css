@@ -17,6 +17,14 @@
     color-scheme: dark;
   }
 
+  /* Always print dark text on white paper. */
+  @media print {
+    :root[data-theme] {
+      color-scheme: light;
+      --role-canvas: var(--palette-white);
+    }
+  }
+
   *,
   ::before,
   ::after {
