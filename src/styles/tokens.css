@@ -18,47 +18,67 @@
   --palette-plum: #302832;
   --palette-white: #ffffff;
 
+  /* Added for the dark theme */
+  --palette-night: #231d25;
+  --palette-ink: #18131a;
+  --palette-dusk: #4a3b47;
+  --palette-petal: #ddb4c4;
+
+  /*
+   * Each role holds its value for both themes: light-dark(<light>, <dark>).
+   * `color-scheme`, set in globals.css, decides which one applies.
+   */
+
   /* Surfaces */
-  --role-canvas: var(--palette-ivory);
-  --role-surface: var(--palette-white);
-  --role-surface-soft: rgb(238 216 223 / 0.35);
-  --role-surface-strong: var(--palette-blush);
-  --role-surface-inverse: var(--palette-plum);
-  --role-glass: rgb(250 247 245 / 0.82);
-  --role-glass-border: rgb(238 216 223 / 0.6);
+  --role-canvas: light-dark(var(--palette-ivory), var(--palette-night));
+  --role-surface: light-dark(var(--palette-white), var(--palette-plum));
+  --role-surface-soft: light-dark(
+    rgb(238 216 223 / 0.35),
+    rgb(238 216 223 / 0.08)
+  );
+  --role-surface-strong: light-dark(var(--palette-blush), var(--palette-dusk));
+  --role-surface-inverse: light-dark(var(--palette-plum), var(--palette-ink));
+  --role-glass: light-dark(rgb(250 247 245 / 0.82), rgb(35 29 37 / 0.82));
+  --role-glass-border: light-dark(
+    rgb(238 216 223 / 0.6),
+    rgb(238 216 223 / 0.12)
+  );
 
   /* Text */
-  --role-text: var(--palette-plum);
-  --role-text-muted: #665a66;
+  --role-text: light-dark(var(--palette-plum), var(--palette-ivory));
+  --role-text-muted: light-dark(#665a66, #cbbcc6);
   --role-text-inverse: var(--palette-ivory);
 
   /* Accents. Decorative fails text contrast on light surfaces. */
-  --role-accent: var(--palette-mauve);
-  --role-accent-hover: var(--palette-plum);
-  --role-on-accent: var(--palette-ivory);
+  --role-accent: light-dark(var(--palette-mauve), var(--palette-petal));
+  --role-accent-hover: light-dark(var(--palette-plum), var(--palette-blush));
+  --role-on-accent: light-dark(var(--palette-ivory), var(--palette-plum));
   --role-decorative: var(--palette-rose);
 
   /* Lines. Control borders need 3:1 contrast (WCAG 1.4.11). */
-  --role-border: var(--palette-blush);
-  --role-border-control: #9e7185;
-  --role-focus: var(--palette-mauve);
+  --role-border: light-dark(var(--palette-blush), var(--palette-dusk));
+  --role-border-control: light-dark(#9e7185, #9e7f90);
+  --role-focus: light-dark(var(--palette-mauve), var(--palette-blush));
   --role-focus-glow: rgb(184 139 157 / 0.2);
 
   /* Feedback */
-  --role-success: #2f6b4f;
-  --role-warning: #8a5300;
-  --role-error: #ba1a1a;
+  --role-success: light-dark(#2f6b4f, #8fd0ae);
+  --role-warning: light-dark(#8a5300, #e9b872);
+  --role-error: light-dark(#ba1a1a, #ffb4ab);
 
   /* Elevation */
-  --role-shadow-card: 0 16px 36px -12px rgb(48 40 50 / 0.08);
-  --role-shadow-raised: 0 20px 44px -12px rgb(121 87 108 / 0.2);
-  --role-shadow-button: 0 6px 20px -4px rgb(121 87 108 / 0.35);
+  --role-shadow-card: 0 16px 36px -12px
+    light-dark(rgb(48 40 50 / 0.08), rgb(0 0 0 / 0.3));
+  --role-shadow-raised: 0 20px 44px -12px
+    light-dark(rgb(121 87 108 / 0.2), rgb(0 0 0 / 0.5));
+  --role-shadow-button: 0 6px 20px -4px
+    light-dark(rgb(121 87 108 / 0.35), rgb(0 0 0 / 0.4));
 
   /* Gradient for call-to-action panels */
   --role-gradient-panel: linear-gradient(
     135deg,
-    var(--palette-blush),
-    var(--palette-ivory)
+    light-dark(var(--palette-blush), var(--palette-dusk)),
+    light-dark(var(--palette-ivory), var(--palette-plum))
   );
 
   /* Responsive values: mobile first, enlarged from the breakpoints below. */
