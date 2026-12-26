@@ -63,6 +63,8 @@ Never use colour as the only way to show a state.
 
 Write styles for mobile first, then add `md:` from 768px and `lg:` from 1024px.
 
+`SiteShell` in `src/components/layout/` adds the skip link, the header and the `<main>` element around every page. Pages start with their content and never add their own `<main>`. The links come from `src/content/navigation.ts`.
+
 ## Shape, depth and motion
 
 - `rounded-full` for buttons, tags and single-line fields. `rounded-md` or `rounded-lg` for cards.

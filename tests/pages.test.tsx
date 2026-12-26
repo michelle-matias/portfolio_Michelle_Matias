@@ -18,10 +18,13 @@ const pages: [string, ComponentType][] = [
 ];
 
 describe("page structure", () => {
-  it.each(pages)("%s has one main landmark and one h1", (_route, Page) => {
-    render(<Page />);
+  it.each(pages)(
+    "%s has one h1 and leaves the main landmark to the layout",
+    (_route, Page) => {
+      render(<Page />);
 
-    expect(screen.getAllByRole("main")).toHaveLength(1);
-    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-  });
+      expect(screen.queryByRole("main")).not.toBeInTheDocument();
+      expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    },
+  );
 });
