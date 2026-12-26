@@ -117,6 +117,14 @@
   }
 }
 
+/* Paper: the browser adds its own margins. */
+@media print {
+  :root {
+    --page-margin: 0rem;
+    --section-padding: 0rem;
+  }
+}
+
 /* ---------- 3. Tailwind theme ---------- */
 
 /* `initial` removes Tailwind's defaults, so only design tokens are available. */

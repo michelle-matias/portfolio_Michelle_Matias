@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PagePlaceholder } from "@/components/ui/PagePlaceholder";
+import { ResumeOverview } from "@/components/pages/ResumeOverview";
 import { getPageText } from "@/lib/getPageText";
 
 export async function generateMetadata({
@@ -12,12 +12,7 @@ export async function generateMetadata({
 export default async function ResumePage({
   params,
 }: PageProps<"/[locale]/resume">) {
-  const { text } = await getPageText(params);
+  const { locale, text } = await getPageText(params);
 
-  return (
-    <PagePlaceholder
-      title={text.pageTitles.resume}
-      description={text.pagePlaceholder}
-    />
-  );
+  return <ResumeOverview locale={locale} title={text.pageTitles.resume} />;
 }

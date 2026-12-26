@@ -16,7 +16,7 @@ export function Footer({ locale, links = profile.links }: FooterProps) {
   const professionalLinks = getProfessionalLinks(links, text.email);
 
   return (
-    <footer className="inverse">
+    <footer className="inverse print:hidden">
       <div className="page-container py-space-xl">
         <div className="grid gap-space-lg md:grid-cols-[2fr_1fr_1fr]">
           <div>

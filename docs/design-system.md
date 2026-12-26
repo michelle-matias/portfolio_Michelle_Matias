@@ -46,6 +46,10 @@ The contrast values above are for the light theme. `tests/contrast.test.ts` chec
 - `src/lib/theme.ts` sets `data-theme` on `<html>` before the first paint. Do not read the theme in components to choose colours.
 - Check every new component in both themes.
 
+### Printing
+
+Printed pages always use the light theme on white, without the header and footer. Hide other screen-only parts with `print:hidden`.
+
 ## Typography
 
 | Class              | Font to combine with | Use                         |

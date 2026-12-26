@@ -25,7 +25,7 @@ export function Timeline({ items, headingLevel = 3 }: TimelineProps) {
   return (
     <ol className="space-y-space-lg border-l pl-space-lg">
       {items.map((item) => (
-        <li key={item.id} className="relative">
+        <li key={item.id} className="relative break-inside-avoid">
           <span
             aria-hidden="true"
             className="absolute top-2.5 -left-space-lg size-3 -translate-x-1/2 rounded-full border-2 border-canvas bg-accent"
