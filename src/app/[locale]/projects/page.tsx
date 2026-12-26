@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PagePlaceholder } from "@/components/ui/PagePlaceholder";
+import { ProjectGallery } from "@/components/pages/ProjectGallery";
 import { getPageText } from "@/lib/getPageText";
 
 export async function generateMetadata({
@@ -12,12 +12,7 @@ export async function generateMetadata({
 export default async function ProjectsPage({
   params,
 }: PageProps<"/[locale]/projects">) {
-  const { text } = await getPageText(params);
+  const { locale, text } = await getPageText(params);
 
-  return (
-    <PagePlaceholder
-      title={text.pageTitles.projects}
-      description={text.pagePlaceholder}
-    />
-  );
+  return <ProjectGallery locale={locale} title={text.pageTitles.projects} />;
 }
