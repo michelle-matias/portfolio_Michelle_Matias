@@ -95,6 +95,7 @@ Shared components live in `src/components/ui/`. The comments in each file descri
 | `SectionHeading` | Page and section titles. Set `level` from the page structure            |
 | `Card`           | White container. Add `interactive` only when it contains a link         |
 | `ArchedImage`    | Portraits and previews. Set the shape with a class such as `aspect-4/5` |
+| `ProjectCard`    | A project on the Home and Projects pages                                |
 | `Timeline`       | Education and experience                                                |
 | `CodeSnippet`    | Decoration only, because screen readers skip it                         |
 
