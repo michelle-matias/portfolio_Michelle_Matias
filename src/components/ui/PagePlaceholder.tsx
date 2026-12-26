@@ -9,9 +9,9 @@ type PagePlaceholderProps = {
  */
 export function PagePlaceholder({ title, description }: PagePlaceholderProps) {
   return (
-    <main className="page-container page-section">
+    <div className="page-container page-section">
       <h1>{title}</h1>
       <p className="mt-space-md text-body-lg text-text-muted">{description}</p>
-    </main>
+    </div>
   );
 }

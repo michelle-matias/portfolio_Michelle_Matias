@@ -2,12 +2,13 @@
 
 All text about the owner lives here, separate from the components. The types are in [`src/types/content.ts`](../types/content.ts).
 
-| File          | Content                                                    |
-| ------------- | ---------------------------------------------------------- |
-| `profile.ts`  | Name, title, summary and professional links                |
-| `resume.ts`   | Education, experience, certifications and spoken languages |
-| `skills.ts`   | Technical and soft skills                                  |
-| `projects.ts` | Projects and their case studies                            |
+| File            | Content                                                    |
+| --------------- | ---------------------------------------------------------- |
+| `profile.ts`    | Name, title, summary and professional links                |
+| `navigation.ts` | The main links for the header and footer                   |
+| `resume.ts`     | Education, experience, certifications and spoken languages |
+| `skills.ts`     | Technical and soft skills                                  |
+| `projects.ts`   | Projects and their case studies                            |
 
 ## Rules
 
