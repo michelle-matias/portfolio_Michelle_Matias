@@ -11,9 +11,11 @@
     "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:assistant": "node --env-file-if-exists=.env.local node_modules/vitest/vitest.mjs run --config vitest.assistant.config.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "lucide-react": "^1.80.0",
     "next": "16.4.6",
     "react": "19.3.0",

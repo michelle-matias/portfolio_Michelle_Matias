@@ -12,6 +12,8 @@ All text of the site lives here, separate from the components. The types are in 
 | `pages/`        | Text that appears on one page only                         |
 | `projects.ts`   | Projects and their case studies                            |
 
+The assistant answers from these files too, through `src/lib/getPortfolioFacts.ts`.
+
 ## Rules
 
 - Write every text in English and European Portuguese: `{ en: "…", pt: "…" }`. Names that never change, such as "GitHub", can be plain text.
