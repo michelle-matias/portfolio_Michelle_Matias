@@ -35,7 +35,11 @@ The site is then available at <http://localhost:3000>.
 
 ## Environment variables
 
-The contact form sends its messages with [Resend](https://resend.com). Everything else works without any setting.
+The contact form and the assistant each need a key. Everything else works without any setting.
+
+### Contact form
+
+The form sends its messages with [Resend](https://resend.com).
 
 | Variable         | Purpose                                |
 | ---------------- | -------------------------------------- |
@@ -47,20 +51,35 @@ The contact form sends its messages with [Resend](https://resend.com). Everythin
 
 Without a key, the form tells visitors to write to the email address instead.
 
+### Assistant
+
+"Ask about Michelle" answers questions with [Claude](https://platform.claude.com). It only receives the question and the published content from `src/content/`. The site does not store questions. The page that uses it is still to be built.
+
+| Variable            | Purpose                            |
+| ------------------- | ---------------------------------- |
+| `ANTHROPIC_API_KEY` | API key that answers the questions |
+
+1. Create an account, buy a small amount of credit and leave automatic reloading off. The credit is then the most that the assistant can spend.
+2. Create an API key and add it in the same places as the key above.
+3. Run `npm run test:assistant` after any change to the content, the instructions or the model. It asks real questions, which costs a few cents at most.
+
+A visitor can ask 10 questions in 10 minutes, and the whole site answers 200 a day. These limits are in `src/lib/askAssistant.ts`. They are counted in the memory of the server, so they restart with it and a host that runs several copies counts in each one. The prepaid credit is the limit that always holds.
+
 ## Available commands
 
-| Command                | Description                                          |
-| ---------------------- | ---------------------------------------------------- |
-| `npm run dev`          | Start the development server                         |
-| `npm run build`        | Create a production build                            |
-| `npm run start`        | Serve the production build                           |
-| `npm run lint`         | Run ESLint                                           |
-| `npm run format`       | Format all files with Prettier                       |
-| `npm run format:check` | Check formatting without changing files              |
-| `npm run typecheck`    | Generate route types and run the TypeScript compiler |
-| `npm run test:browser` | Check the built site in a browser, after a build     |
-| `npm run test`         | Run the tests once                                   |
-| `npm run test:watch`   | Run the tests again after every change               |
+| Command                  | Description                                             |
+| ------------------------ | ------------------------------------------------------- |
+| `npm run dev`            | Start the development server                            |
+| `npm run build`          | Create a production build                               |
+| `npm run start`          | Serve the production build                              |
+| `npm run lint`           | Run ESLint                                              |
+| `npm run format`         | Format all files with Prettier                          |
+| `npm run format:check`   | Check formatting without changing files                 |
+| `npm run typecheck`      | Generate route types and run the TypeScript compiler    |
+| `npm run test:browser`   | Check the built site in a browser, after a build        |
+| `npm run test`           | Run the tests once                                      |
+| `npm run test:watch`     | Run the tests again after every change                  |
+| `npm run test:assistant` | Ask the real assistant the test questions (needs a key) |
 
 ## Routes
 
