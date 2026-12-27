@@ -33,10 +33,6 @@ export const interfaceText = {
     resume: { en: "Résumé", pt: "Currículo" },
     contact: { en: "Contact", pt: "Contacto" },
   },
-  pagePlaceholder: {
-    en: "This page is not built yet.",
-    pt: "Esta página ainda não está pronta.",
-  },
   projectCard: {
     technologies: { en: "Technologies", pt: "Tecnologias" },
     viewCaseStudy: { en: "View case study", pt: "Ver estudo de caso" },
