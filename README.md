@@ -92,7 +92,7 @@ The site is in English and European Portuguese (`pt-PT`). It follows the interna
 
 `getPageMetadata` in `src/lib/` gives each page its title, description, addresses in both languages and sharing image. The image itself is drawn by `src/app/[locale]/sharing-image.png/route.tsx`, and the sitemap and robots file are in `src/app/`.
 
-These details need the public address of the site. Set `SITE_URL`, such as `https://example.com`, in the hosting service before the build. Other builds use the local address.
+These details need the public address of the site. Vercel provides it. On another host, set `SITE_URL`, such as `https://example.com`, before the build. Other builds use the local address.
 
 ## Project structure
 
@@ -129,6 +129,14 @@ These details need the public address of the site. Set `SITE_URL`, such as `http
 ## Design
 
 `DESIGN.md` is the official design specification, [`docs/design-system.md`](docs/design-system.md) explains how to use the design tokens, and `docs/design/` holds the page mockups. The mockups use placeholder identity content that must not be reused. Inconsistencies between the design references, and how they were resolved, are recorded in [`docs/design-inconsistencies.md`](docs/design-inconsistencies.md).
+
+## Deployment
+
+The site is made to run on [Vercel](https://vercel.com), connected to this repository. Vercel publishes `main` after every merge and builds a preview for every pull request.
+
+1. Import the repository in Vercel and keep the settings it suggests.
+2. Add `RESEND_API_KEY` under **Environment Variables**. Never commit it.
+3. Deploy. After changing a variable, redeploy to apply it.
 
 ## Current limitations
 
