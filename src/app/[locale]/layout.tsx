@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SiteDocument } from "@/components/layout/SiteDocument";
 import { profile } from "@/content/profile";
 import { getPageText } from "@/lib/getPageText";
+import { siteUrl } from "@/lib/siteUrl";
 import { locales } from "@/lib/i18n";
 
 /** Other languages do not exist: they get `global-not-found.tsx`. */
@@ -16,6 +17,7 @@ export async function generateMetadata({
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { text } = await getPageText(params);
   return {
+    metadataBase: new URL(siteUrl),
     title: { default: text.siteTitle, template: `%s | ${profile.name}` },
     description: text.siteDescription,
   };
