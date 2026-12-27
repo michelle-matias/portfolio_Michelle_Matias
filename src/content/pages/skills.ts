@@ -2,8 +2,8 @@
 export const skillsPageText = {
   label: { en: "What I work with", pt: "Com o que trabalho" },
   introduction: {
-    en: "The languages, frameworks and tools of my course in Information Systems Technologies and Programming, and the strengths I bring from working with customers and teams.",
-    pt: "As linguagens, frameworks e ferramentas do meu curso de Tecnologias e Programação de Sistemas de Informação, e as qualidades que trago do trabalho com clientes e equipas.",
+    en: "The languages, frameworks and tools of my projects and my course in Information Systems Technologies and Programming, and the strengths I bring from working with customers and teams.",
+    pt: "As linguagens, frameworks e ferramentas dos meus projetos e do meu curso de Tecnologias e Programação de Sistemas de Informação, e as qualidades que trago do trabalho com clientes e equipas.",
   },
   technicalTitle: {
     en: "Technical skills by area",

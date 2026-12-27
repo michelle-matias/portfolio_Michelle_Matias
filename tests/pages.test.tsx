@@ -1,12 +1,16 @@
 import { render, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import AboutPage from "@/app/[locale]/about/page";
 import ContactPage from "@/app/[locale]/contact/page";
 import HomePage from "@/app/[locale]/page";
 import ProjectsPage from "@/app/[locale]/projects/page";
 import ResumePage from "@/app/[locale]/resume/page";
 import SkillsPage from "@/app/[locale]/skills/page";
+
+vi.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(),
+}));
 
 type PageProps = {
   params: Promise<{ locale: string }>;
