@@ -22,7 +22,7 @@ export function SiteShell({ locale, children }: SiteShellProps) {
       <main
         id={mainContentId}
         tabIndex={-1}
-        className="grow focus-visible:shadow-none focus-visible:outline-none"
+        className="grow *:enter focus-visible:shadow-none focus-visible:outline-none"
       >
         {children}
       </main>

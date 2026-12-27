@@ -106,7 +106,7 @@ export function CaseStudy({
 
       {caseStudy.functionalities.length > 0 && (
         <SplitSection id="functionalities" title={text.functionalities}>
-          <ul className="grid gap-gutter md:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-gutter md:grid-cols-2">
             {caseStudy.functionalities.map((item) => (
               <Card as="li" key={item}>
                 {item}

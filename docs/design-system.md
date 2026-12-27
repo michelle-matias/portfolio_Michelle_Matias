@@ -78,6 +78,8 @@ Write styles for mobile first, then add `md:` from 768px and `lg:` from 1024px.
 
 `SiteShell` in `src/components/layout/` adds the skip link, the header, the `<main>` element and the footer around every page. Pages start with their content and never add their own `<main>`. The links come from `src/content/navigation.ts`.
 
+Start each grid with `grid-cols-1`, also when it only has columns on larger screens. Without it, one long word can make the page wider than a small screen. Use `tall-screen:` for anything that stays in place while scrolling, so that it does not cover a small or enlarged window.
+
 ## Shape, depth and motion
 
 - `rounded-full` for buttons, tags and single-line fields. `rounded-md` or `rounded-lg` for cards.
@@ -87,6 +89,8 @@ Write styles for mobile first, then add `md:` from 768px and `lg:` from 1024px.
 - `glass` for floating bars, together with `border`.
 - `bg-panel` for the soft gradient of call-to-action panels.
 - `transition-colors`, `transition-transform` and similar classes use the shared duration and easing. Reduced motion is handled globally.
+- `enter` fades an element in once, when it appears. `SiteShell` uses it for every page, so only menus and dialogs need it.
+- `reveal` fades an element in while it scrolls into view. Use it on cards and panels below the first screen, never on text that opens a page. It needs no JavaScript, and browsers without scroll timelines show the content at once.
 
 ## States
 
@@ -121,6 +125,8 @@ Shared components live in `src/components/ui/`. The comments in each file descri
 Use one primary button per section, and make the others secondary.
 
 For hover styles on controls, use `enabled-hover:` instead of `hover:`, so that disabled controls do not react.
+
+High contrast modes remove background colours. `globals.css` gives elements with `aria-current` or `aria-pressed="true"` a visible background there, so mark a selected control with one of these attributes.
 
 ## Component styles
 

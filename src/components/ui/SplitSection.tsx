@@ -12,7 +12,7 @@ export function SplitSection({ id, title, children }: SplitSectionProps) {
   return (
     <section
       aria-labelledby={id}
-      className="grid gap-space-lg border-t pt-space-xl lg:grid-cols-[1fr_2fr] print:gap-space-sm print:pt-space-md"
+      className="grid grid-cols-1 gap-space-lg border-t pt-space-xl lg:grid-cols-[1fr_2fr] print:gap-space-sm print:pt-space-md"
     >
       <h2
         id={id}
@@ -20,7 +20,7 @@ export function SplitSection({ id, title, children }: SplitSectionProps) {
       >
         {title}
       </h2>
-      <div>{children}</div>
+      <div className="reveal">{children}</div>
     </section>
   );
 }

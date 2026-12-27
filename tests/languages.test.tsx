@@ -38,7 +38,22 @@ function findIncompleteTexts(value: unknown, path: string): string[] {
   );
 }
 
+/** Every pair of texts that is the same in English and Portuguese. */
+function findUntranslated(value: unknown): string[] {
+  if (typeof value !== "object" || value === null) return [];
+
+  const { en, pt } = value as Record<string, unknown>;
+  if (typeof en === "string") return en === pt ? [en] : [];
+  return Object.values(value).flatMap(findUntranslated);
+}
+
 describe("translations", () => {
+  it("differ from the English text, except for words shared by both", () => {
+    const content = import.meta.glob("../src/content/**/*.ts", { eager: true });
+    const untranslated = new Set(findUntranslated({ ...content }));
+    expect([...untranslated].sort()).toEqual(["Email", "Fátima", "Menu"]);
+  });
+
   it("exist for every text of the site", () => {
     const content = import.meta.glob("../src/content/**/*.ts", { eager: true });
     expect(Object.keys(content)).not.toHaveLength(0);

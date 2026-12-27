@@ -76,6 +76,7 @@ A visitor can ask 10 questions in 10 minutes, and the whole site answers 200 a d
 | `npm run format`         | Format all files with Prettier                          |
 | `npm run format:check`   | Check formatting without changing files                 |
 | `npm run typecheck`      | Generate route types and run the TypeScript compiler    |
+| `npm run test:browser`   | Check accessibility in a browser, after a build         |
 | `npm run test`           | Run the tests once                                      |
 | `npm run test:watch`     | Run the tests again after every change                  |
 | `npm run test:assistant` | Ask the real assistant the test questions (needs a key) |
@@ -130,6 +131,7 @@ The site is in English and European Portuguese (`pt-PT`). It follows the interna
 │   ├── lib/                     # Utility functions
 │   ├── styles/                  # Design tokens
 │   └── types/                   # Type definitions
+├── e2e/                         # Accessibility tests in a browser
 ├── tests/                       # Unit and component tests
 ├── AGENTS.md                    # Shared rules for AI coding assistants
 ├── CONTRIBUTING.md              # Issue, branch, commit and pull request rules
@@ -154,7 +156,9 @@ This repository contains the project foundation only:
 
 Tests live in `tests/`, in files named `*.test.ts` or `*.test.tsx`. They cover data and components. Async server components are not supported by Vitest, so test the functions and components they use instead.
 
-GitHub Actions runs linting, the format check, type checking, the tests and the production build on every pull request.
+Accessibility tests live in `e2e/`. They open every page of the built site in Chromium with Playwright and axe, in both languages and themes. The first time, install the browser with `npx playwright install chromium`. Then run `npm run build` and `npm run test:browser`.
+
+GitHub Actions runs linting, the format check, type checking, the tests, the production build and the accessibility tests on every pull request.
 
 ## Development workflow
 

@@ -38,7 +38,7 @@ export function ScreenshotGallery({
 
   return (
     <>
-      <ul className="grid gap-gutter md:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-gutter md:grid-cols-2">
         {screenshots.map((screenshot) => (
           <li key={screenshot.src}>
             <figure>
@@ -81,7 +81,7 @@ export function ScreenshotGallery({
               event.currentTarget.close();
             }
           }}
-          className="m-auto max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] overflow-hidden rounded-md bg-surface text-text shadow-raised backdrop:bg-surface-inverse/80"
+          className="m-auto max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] enter overflow-hidden rounded-md bg-surface text-text shadow-raised backdrop:bg-surface-inverse/80"
         >
           <div className="flex max-h-[calc(100dvh-2rem)] flex-col">
             <div className="flex items-center justify-between gap-space-md p-space-xs pl-space-md">

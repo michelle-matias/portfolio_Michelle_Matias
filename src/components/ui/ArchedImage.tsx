@@ -26,7 +26,8 @@ export function ArchedImage({
         alt={alt}
         className={joinClasses(
           "size-full object-cover",
-          inset && "rounded-t-sm object-top",
+          inset &&
+            "origin-bottom rounded-t-sm object-top transition group-hover:scale-102",
         )}
         {...props}
       />

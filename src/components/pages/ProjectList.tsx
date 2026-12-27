@@ -17,12 +17,12 @@ export function ProjectList({ locale, label, projects }: ProjectListProps) {
     <ul
       aria-label={label}
       className={joinClasses(
-        "grid gap-gutter",
+        "grid grid-cols-1 gap-gutter",
         getColumnClasses(projects.length),
       )}
     >
       {projects.map((project) => (
-        <li key={project.slug}>
+        <li key={project.slug} className="reveal">
           <ProjectCard locale={locale} project={project} headingLevel={2} />
         </li>
       ))}

@@ -25,7 +25,7 @@ export function ProjectCard({
   const { category, cover, description, title } = localize(project, locale);
 
   return (
-    <Card as="article" interactive className="flex h-full flex-col">
+    <Card as="article" interactive className="group flex h-full flex-col">
       <ArchedImage
         src={cover.src}
         alt={cover.alt}

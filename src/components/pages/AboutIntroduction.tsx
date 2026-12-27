@@ -38,7 +38,7 @@ export function AboutIntroduction({
         {text.title} <em className="text-accent">{text.titleEmphasis}</em>
       </h1>
 
-      <div className="mt-space-xl grid items-start gap-space-xl lg:grid-cols-[5fr_7fr]">
+      <div className="mt-space-xl grid grid-cols-1 items-start gap-space-xl lg:grid-cols-[5fr_7fr]">
         <div className="mx-auto w-full max-w-96">
           <Portrait name={name} photo={photo} />
           <figure className="relative mx-space-md -mt-space-xl rounded-md border glass p-space-md shadow-raised">
@@ -59,7 +59,7 @@ export function AboutIntroduction({
           </div>
           <ul
             aria-label={text.highlightsLabel}
-            className="mt-space-xl grid gap-gutter md:grid-cols-2"
+            className="mt-space-xl grid grid-cols-1 gap-gutter md:grid-cols-2"
           >
             {highlights.map(({ icon: Icon, title, value, detail }) => (
               <li

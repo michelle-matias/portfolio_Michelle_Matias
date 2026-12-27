@@ -14,7 +14,7 @@ function phoneScreenshot(src: string, alt: Text): ProjectImage {
 const contributions: Text[] = [
   {
     en: "I planned the product and wrote an issue for each task, describing what I wanted.",
-    pt: "Planeei o produto e escrevi uma issue para cada tarefa, a descrever o que queria.",
+    pt: "Planeei o produto e escrevi uma issue para cada tarefa, com a descrição do que queria.",
   },
   {
     en: "I set up a workflow in which AI builds each task and opens a pull request.",
@@ -57,7 +57,7 @@ export const projects: Project[] = [
     caseStudy: {
       overview: {
         en: "mimo is an invite-only web app that can be installed on a phone or computer. Its home page shows what is left to do today, and the other pages cover planning, health, habits, meals, money and life shared with a household.",
-        pt: "A mimo é uma aplicação web, só por convite, que pode ser instalada no telemóvel ou no computador. A página inicial mostra o que falta fazer hoje, e as outras páginas tratam do planeamento, da saúde, dos hábitos, das refeições, do dinheiro e da vida partilhada em casa.",
+        pt: "A mimo é uma aplicação web, de acesso por convite, que pode ser instalada no telemóvel ou no computador. A página inicial mostra o que falta fazer hoje, e as outras páginas tratam do planeamento, da saúde, dos hábitos, das refeições, do dinheiro e da vida partilhada em casa.",
       },
       objectives: [
         {
@@ -175,7 +175,7 @@ export const projects: Project[] = [
     caseStudy: {
       overview: {
         en: "Our Family Kitchen is an invite-only cookbook in English and Portuguese. One project produces the website and the apps for iPhone and Android, so the family can use it on any device.",
-        pt: "Our Family Kitchen é um livro de receitas, só por convite, em inglês e português. Um único projeto dá origem ao site e às aplicações para iPhone e Android, para a família o poder usar em qualquer dispositivo.",
+        pt: "Our Family Kitchen é um livro de receitas em inglês e português, de acesso por convite. Um único projeto dá origem ao site e às aplicações para iPhone e Android, para a família o poder usar em qualquer dispositivo.",
       },
       objectives: [
         {
