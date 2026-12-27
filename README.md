@@ -2,7 +2,7 @@
 
 Personal resume and portfolio website showcasing technical skills, academic background, professional experience and software development projects. It aims for a professional, elegant, editorial aesthetic and is built with clean architecture and maintainable code in mind.
 
-> **Status:** project foundation only. Routes contain placeholder content; page designs and the design system are implemented incrementally through GitHub issues.
+> **Status:** in development, not published yet. All pages are built, in English and European Portuguese. The remaining work is in the [GitHub issues](https://github.com/michelle-matias/portfolio_Michelle_Matias/issues).
 
 ## Technology stack
 
@@ -132,12 +132,7 @@ These details need the public address of the site. Set `SITE_URL`, such as `http
 
 ## Current limitations
 
-This repository contains the project foundation only:
-
-- Routes render placeholder content (`src/components/ui/PagePlaceholder.tsx`), to be replaced page by page.
-- Design tokens and shared UI components are in place, but no page uses the components yet.
-- There is no favicon yet. The default Next.js favicon was removed and a project favicon is a future task.
-- The Portuguese text is a first version that the owner still has to review.
+- The résumé cannot be downloaded yet.
 
 ## Testing
 
