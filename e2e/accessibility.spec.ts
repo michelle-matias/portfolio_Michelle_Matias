@@ -109,6 +109,17 @@ test("words wrap when a visitor widens the spacing of the text", async ({
         word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }`,
     });
     expect(await getPageWidth(page), path).toBe(320);
+
+    // A long word can leave its card and still fit on the screen.
+    const overflowingItems = await page
+      .getByRole("main")
+      .getByRole("listitem")
+      .evaluateAll((items) =>
+        items
+          .filter(({ scrollWidth, clientWidth }) => scrollWidth > clientWidth)
+          .map(({ textContent }) => textContent),
+      );
+    expect(overflowingItems, path).toEqual([]);
   }
 });
 
