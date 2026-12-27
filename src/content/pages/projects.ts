@@ -15,7 +15,7 @@ export const projectsPageText = {
   /** `{count}` and `{total}` are replaced by numbers. */
   results: {
     en: "Projects shown: {count} of {total}",
-    pt: "Projetos apresentados: {count} de {total}",
+    pt: "A mostrar {count} de {total} projetos",
   },
   clearFilters: { en: "Clear filters", pt: "Limpar filtros" },
   noResults: {

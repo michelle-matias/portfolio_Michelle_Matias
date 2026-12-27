@@ -4,7 +4,7 @@ export const homeProjectsText = {
   title: { en: "Featured projects", pt: "Projetos em destaque" },
   description: {
     en: "A closer look at what I have been building.",
-    pt: "Um olhar mais atento sobre o que tenho construído.",
+    pt: "Um olhar mais atento ao que tenho construído.",
   },
   link: { en: "See all projects", pt: "Ver todos os projetos" },
 };
