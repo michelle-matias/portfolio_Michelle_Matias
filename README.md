@@ -76,7 +76,7 @@ A visitor can ask 10 questions in 10 minutes, and the whole site answers 200 a d
 | `npm run format`         | Format all files with Prettier                          |
 | `npm run format:check`   | Check formatting without changing files                 |
 | `npm run typecheck`      | Generate route types and run the TypeScript compiler    |
-| `npm run test:browser`   | Check accessibility in a browser, after a build         |
+| `npm run test:browser`   | Check the built site in a browser, after a build        |
 | `npm run test`           | Run the tests once                                      |
 | `npm run test:watch`     | Run the tests again after every change                  |
 | `npm run test:assistant` | Ask the real assistant the test questions (needs a key) |
@@ -137,7 +137,7 @@ These details need the public address of the site. Set `SITE_URL`, such as `http
 │   ├── lib/                     # Utility functions
 │   ├── styles/                  # Design tokens
 │   └── types/                   # Type definitions
-├── e2e/                         # Accessibility tests in a browser
+├── e2e/                         # Browser tests: accessibility and page weight
 ├── tests/                       # Unit and component tests
 ├── AGENTS.md                    # Shared rules for AI coding assistants
 ├── CONTRIBUTING.md              # Issue, branch, commit and pull request rules
@@ -157,9 +157,9 @@ These details need the public address of the site. Set `SITE_URL`, such as `http
 
 Tests live in `tests/`, in files named `*.test.ts` or `*.test.tsx`. They cover data and components. Async server components are not supported by Vitest, so test the functions and components they use instead.
 
-Accessibility tests live in `e2e/`. They open every page of the built site in Chromium with Playwright and axe, in both languages and themes. The first time, install the browser with `npx playwright install chromium`. Then run `npm run build` and `npm run test:browser`.
+Browser tests live in `e2e/`. They open the built site in Chromium with Playwright. `accessibility.spec.ts` checks every page with axe, in both languages and themes, and `loading.spec.ts` limits how much each page downloads. The first time, install the browser with `npx playwright install chromium`. Then run `npm run build` and `npm run test:browser`.
 
-GitHub Actions runs linting, the format check, type checking, the tests, the production build and the accessibility tests on every pull request.
+GitHub Actions runs linting, the format check, type checking, the tests, the production build and the browser tests on every pull request.
 
 ## Development workflow
 
