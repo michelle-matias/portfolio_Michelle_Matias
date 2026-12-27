@@ -10,7 +10,27 @@ function phoneScreenshot(src: string, alt: Text): ProjectImage {
   return { src, alt, width: 780, height: 1688 };
 }
 
-/** The empty lists are not provided by the owner yet. */
+/** The owner worked in the same way on both projects. */
+const contributions: Text[] = [
+  {
+    en: "I planned the product and wrote an issue for each task, describing what I wanted.",
+    pt: "Planeei o produto e escrevi uma issue para cada tarefa, a descrever o que queria.",
+  },
+  {
+    en: "I set up a workflow in which AI builds each task and opens a pull request.",
+    pt: "Montei um processo em que a IA desenvolve cada tarefa e abre um pull request.",
+  },
+  {
+    en: "I reviewed the pull requests, tested the product and suggested changes.",
+    pt: "Revi os pull requests, testei o produto e sugeri alterações.",
+  },
+  {
+    en: "I automated a second review by GitHub Copilot, whose suggestions are read and applied, so the work does not rely on a single AI model.",
+    pt: "Automatizei uma segunda revisão pelo GitHub Copilot, cujas sugestões são lidas e aplicadas, para o trabalho não depender de um só modelo de IA.",
+  },
+];
+
+/** The empty `learnings` are not provided by the owner yet. */
 export const projects: Project[] = [
   {
     slug: "mimo",
@@ -79,7 +99,7 @@ export const projects: Project[] = [
           pt: "Um assistente de IA opcional, que não acrescenta nada sem a pessoa aceitar",
         },
       ],
-      contributions: [],
+      contributions,
       implementation: {
         en: "The pages are plain HTML and JavaScript, styled with Tailwind CSS. Supabase provides sign-in and a PostgreSQL database, whose rules decide who can see each row. Automated tests cover the rules of the app, its pages in a browser, accessibility and the privacy of the database.",
         pt: "As páginas são feitas em HTML e JavaScript, com estilos em Tailwind CSS. O Supabase trata do início de sessão e da base de dados PostgreSQL, cujas regras decidem quem pode ver cada registo. Testes automáticos verificam as regras da aplicação, as páginas num navegador, a acessibilidade e a privacidade da base de dados.",
@@ -197,7 +217,13 @@ export const projects: Project[] = [
           pt: "Um mural onde a família partilha o que cozinhou",
         },
       ],
-      contributions: [],
+      contributions: [
+        ...contributions,
+        {
+          en: "I created and refined the logo with Google Stitch, and used it to explore ideas for the design of the website.",
+          pt: "Criei e melhorei o logótipo com o Google Stitch, que usei também para explorar ideias para o design do site.",
+        },
+      ],
       implementation: {
         en: "The app is written in TypeScript with React Native and Expo. Supabase handles sign-in, photos and a PostgreSQL database that only shows a family its own recipes. Small server functions import, scan and translate recipes.",
         pt: "A aplicação é escrita em TypeScript, com React Native e Expo. O Supabase trata do início de sessão, das fotografias e de uma base de dados PostgreSQL que só mostra a cada família as suas receitas. Pequenas funções no servidor importam, digitalizam e traduzem receitas.",
