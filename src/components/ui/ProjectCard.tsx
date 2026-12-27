@@ -33,6 +33,7 @@ export function ProjectCard({
         height={cover.height}
         sizes="(min-width: 64rem) 34rem, 100vw"
         className="aspect-4/3"
+        inset
       />
       <div className="mt-space-md flex flex-wrap justify-between gap-x-space-md gap-y-1 font-mono text-code-sm">
         <p className="text-accent">{category}</p>
