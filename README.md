@@ -53,7 +53,7 @@ Without a key, the form tells visitors to write to the email address instead.
 
 ### Assistant
 
-"Ask about Michelle" answers questions with [Claude](https://platform.claude.com). It only receives the question and the published content from `src/content/`. The site does not store questions. The page that uses it is still to be built.
+"Ask about Michelle" answers questions with [Claude](https://platform.claude.com). It only receives the question and the published content from `src/content/`. The site does not store questions. It is a section of the Home page.
 
 | Variable            | Purpose                            |
 | ------------------- | ---------------------------------- |
@@ -61,7 +61,8 @@ Without a key, the form tells visitors to write to the email address instead.
 
 1. Create an account, buy a small amount of credit and leave automatic reloading off. The credit is then the most that the assistant can spend.
 2. Create an API key and add it in the same places as the key above.
-3. Run `npm run test:assistant` after any change to the content, the instructions or the model. It asks real questions, which costs a few cents at most.
+3. Build the site again. Home is prepared during the build and leaves the section out when there is no key.
+4. Run `npm run test:assistant` after any change to the content, the instructions or the model. It asks real questions, which costs a few cents at most.
 
 A visitor can ask 10 questions in 10 minutes, and the whole site answers 200 a day. These limits are in `src/lib/askAssistant.ts`. They are counted in the memory of the server, so they restart with it and a host that runs several copies counts in each one. The prepaid credit is the limit that always holds.
 
@@ -165,7 +166,7 @@ The site is made to run on [Vercel](https://vercel.com), connected to this repos
 
 Tests live in `tests/`, in files named `*.test.ts` or `*.test.tsx`. They cover data and components. Async server components are not supported by Vitest, so test the functions and components they use instead.
 
-Browser tests live in `e2e/`. They open the built site in Chromium with Playwright. `accessibility.spec.ts` checks every page with axe, in both languages and themes, and `loading.spec.ts` limits how much each page downloads. The first time, install the browser with `npx playwright install chromium`. Then run `npm run build` and `npm run test:browser`.
+Browser tests live in `e2e/`. They open the built site in Chromium with Playwright. `accessibility.spec.ts` checks every page with axe, in both languages and themes, and `loading.spec.ts` limits how much each page downloads. The first time, install the browser with `npx playwright install chromium`. Then run `npm run build` and `npm run test:browser`. Build with any value in `ANTHROPIC_API_KEY` to include the assistant. These tests never send a question.
 
 GitHub Actions runs linting, the format check, type checking, the tests, the production build and the browser tests on every pull request.
 

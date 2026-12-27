@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import HomePage from "@/app/[locale]/page";
 import { projects } from "@/content/projects";
 import { profile } from "@/content/profile";
@@ -23,7 +23,10 @@ const renderHome = async (locale: "en" | "pt") =>
   );
 
 describe("Home page", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
   it("shows its sections in the order of the design", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "placeholder");
     await renderHome("en");
 
     expect(
@@ -34,6 +37,7 @@ describe("Home page", () => {
       "Technologies I'm learning",
       "Featured projects",
       "Start with a plan, finish with a review.",
+      "Ask about Michelle",
       "Looking for an intern who loves to learn?",
     ]);
   });

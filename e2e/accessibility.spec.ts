@@ -198,6 +198,29 @@ for (const theme of ["light", "dark"] as const) {
       await expectNoViolations(page);
     });
 
+    test("the assistant has no violations when it is unavailable", async ({
+      page,
+    }) => {
+      // Never sends a real question.
+      await page.route("**/*", (route) =>
+        route.request().method() === "POST" ? route.abort() : route.fallback(),
+      );
+      await page.setViewportSize(phone);
+      await page.goto("/en");
+      const question = page.getByLabel("Your question");
+      test.skip(
+        !process.env.CI && !(await question.isVisible()),
+        "The build has no ANTHROPIC_API_KEY.",
+      );
+
+      await question.fill("What is Michelle studying?");
+      await question.press("Enter");
+      await expect(page.getByRole("log")).toContainText("cannot answer");
+      await expect(question).toBeFocused();
+      await expect(question).toHaveValue("What is Michelle studying?");
+      await expectNoViolations(page);
+    });
+
     test("an enlarged screenshot has no violations and returns the focus", async ({
       page,
     }) => {

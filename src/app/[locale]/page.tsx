@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HomeAssistant } from "@/components/pages/HomeAssistant";
 import { HomeContact } from "@/components/pages/HomeContact";
 import { HomeHero } from "@/components/pages/HomeHero";
 import { HomePrinciples } from "@/components/pages/HomePrinciples";
@@ -28,6 +29,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <HomeTechnologies locale={locale} />
       <HomeProjects locale={locale} />
       <HomePrinciples locale={locale} />
+      <HomeAssistant locale={locale} />
       <HomeContact locale={locale} />
     </>
   );

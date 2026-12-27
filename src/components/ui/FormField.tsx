@@ -1,5 +1,5 @@
 import { CircleAlert } from "lucide-react";
-import type { ComponentProps } from "react";
+import type { ComponentProps, Ref } from "react";
 import { joinClasses } from "@/lib/joinClasses";
 
 type FormFieldProps = {
@@ -9,6 +9,8 @@ type FormFieldProps = {
   error?: string;
   /** Shows a larger field for longer text. */
   multiline?: boolean;
+  /** Only for a field of one line. */
+  ref?: Ref<HTMLInputElement>;
 } & Pick<
   ComponentProps<"input">,
   "type" | "autoComplete" | "defaultValue" | "maxLength"
@@ -21,6 +23,7 @@ export function FormField({
   error,
   multiline = false,
   type = "text",
+  ref,
   ...props
 }: FormFieldProps) {
   const errorId = `${id}-error`;
@@ -49,7 +52,7 @@ export function FormField({
       {multiline ? (
         <textarea rows={6} {...fieldProps} />
       ) : (
-        <input type={type} {...fieldProps} />
+        <input ref={ref} type={type} {...fieldProps} />
       )}
       {error && (
         <p

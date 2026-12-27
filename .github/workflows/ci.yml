@@ -29,5 +29,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run test
       - run: npm run build
+        env:
+          # Not a real key. It only includes the assistant in the tested pages.
+          ANTHROPIC_API_KEY: placeholder
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
