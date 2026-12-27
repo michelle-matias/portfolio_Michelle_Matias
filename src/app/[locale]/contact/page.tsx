@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import { ContactOverview } from "@/components/pages/ContactOverview";
+import { getPageMetadata } from "@/lib/getPageMetadata";
 import { getPageText } from "@/lib/getPageText";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/contact">): Promise<Metadata> {
-  const { text } = await getPageText(params);
-  return { title: text.pageTitles.contact };
+  const { locale, text } = await getPageText(params);
+
+  return getPageMetadata({
+    locale,
+    path: "/contact",
+    title: text.pageTitles.contact,
+    description: text.pageDescriptions.contact,
+  });
 }
 
 export default async function ContactPage({
