@@ -31,8 +31,8 @@ export function SkillGroupCard({
   return (
     <Card as="li" className="reveal">
       <div className="flex items-start justify-between gap-space-md">
-        <h3 className="text-headline-sm">{title}</h3>
-        <span className="rounded-full bg-surface-strong p-3 text-accent">
+        <h3 className="min-w-0 text-headline-sm">{title}</h3>
+        <span className="shrink-0 rounded-full bg-surface-strong p-3 text-accent">
           <Icon aria-hidden="true" className="size-5" />
         </span>
       </div>
