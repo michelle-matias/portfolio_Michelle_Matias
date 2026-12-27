@@ -87,6 +87,8 @@ Write styles for mobile first, then add `md:` from 768px and `lg:` from 1024px.
 - `glass` for floating bars, together with `border`.
 - `bg-panel` for the soft gradient of call-to-action panels.
 - `transition-colors`, `transition-transform` and similar classes use the shared duration and easing. Reduced motion is handled globally.
+- `enter` fades an element in once, when it appears. `SiteShell` uses it for every page, so only menus and dialogs need it.
+- `reveal` fades an element in while it scrolls into view. Use it on cards and panels below the first screen, never on text that opens a page. It needs no JavaScript, and browsers without scroll timelines show the content at once.
 
 ## States
 

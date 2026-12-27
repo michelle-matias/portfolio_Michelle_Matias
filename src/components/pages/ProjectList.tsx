@@ -22,7 +22,7 @@ export function ProjectList({ locale, label, projects }: ProjectListProps) {
       )}
     >
       {projects.map((project) => (
-        <li key={project.slug}>
+        <li key={project.slug} className="reveal">
           <ProjectCard locale={locale} project={project} headingLevel={2} />
         </li>
       ))}

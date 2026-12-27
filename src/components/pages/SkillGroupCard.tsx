@@ -29,7 +29,7 @@ export function SkillGroupCard({
     .filter(({ usedIn }) => usedIn.length > 0);
 
   return (
-    <Card as="li">
+    <Card as="li" className="reveal">
       <div className="flex items-start justify-between gap-space-md">
         <h3 className="text-headline-sm">{title}</h3>
         <span className="rounded-full bg-surface-strong p-3 text-accent">

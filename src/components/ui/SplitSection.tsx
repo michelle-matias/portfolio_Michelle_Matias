@@ -20,7 +20,7 @@ export function SplitSection({ id, title, children }: SplitSectionProps) {
       >
         {title}
       </h2>
-      <div>{children}</div>
+      <div className="reveal">{children}</div>
     </section>
   );
 }
