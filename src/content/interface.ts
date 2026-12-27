@@ -12,28 +12,6 @@ export const interfaceText = {
     en: "Portfolio of Michelle Matias, a software development student in Tomar, Portugal, open to internship opportunities. See projects, skills and résumé.",
     pt: "Portefólio de Michelle Matias, estudante de desenvolvimento de software em Tomar, com disponibilidade para estágio. Veja projetos, competências e currículo.",
   },
-  skipToContent: {
-    en: "Skip to main content",
-    pt: "Saltar para o conteúdo principal",
-  },
-  header: {
-    navigation: { en: "Main", pt: "Principal" },
-    menu: { en: "Menu", pt: "Menu" },
-    language: { en: "Language", pt: "Idioma" },
-    darkTheme: { en: "Dark theme", pt: "Tema escuro" },
-  },
-  footer: {
-    navigation: { en: "Navigation", pt: "Navegação" },
-    connect: { en: "Connect", pt: "Contactos" },
-    email: { en: "Email", pt: "Email" },
-  },
-  pageTitles: {
-    about: { en: "About Me", pt: "Sobre mim" },
-    skills: { en: "Technical Skills", pt: "Competências técnicas" },
-    projects: { en: "Projects", pt: "Projetos" },
-    resume: { en: "Résumé", pt: "Currículo" },
-    contact: { en: "Contact", pt: "Contacto" },
-  },
   /** Shown by search engines and in shared links. */
   pageDescriptions: {
     about: {
@@ -56,6 +34,28 @@ export const interfaceText = {
       en: "Get in touch with Michelle Matias about an internship or a project, by email, LinkedIn or the contact form.",
       pt: "Contacte Michelle Matias sobre um estágio ou um projeto, por email, pelo LinkedIn ou pelo formulário.",
     },
+  },
+  skipToContent: {
+    en: "Skip to main content",
+    pt: "Saltar para o conteúdo principal",
+  },
+  header: {
+    navigation: { en: "Main", pt: "Principal" },
+    menu: { en: "Menu", pt: "Menu" },
+    language: { en: "Language", pt: "Idioma" },
+    darkTheme: { en: "Dark theme", pt: "Tema escuro" },
+  },
+  footer: {
+    navigation: { en: "Navigation", pt: "Navegação" },
+    connect: { en: "Connect", pt: "Contactos" },
+    email: { en: "Email", pt: "Email" },
+  },
+  pageTitles: {
+    about: { en: "About Me", pt: "Sobre mim" },
+    skills: { en: "Technical Skills", pt: "Competências técnicas" },
+    projects: { en: "Projects", pt: "Projetos" },
+    resume: { en: "Résumé", pt: "Currículo" },
+    contact: { en: "Contact", pt: "Contacto" },
   },
   pagePlaceholder: {
     en: "This page is not built yet.",
