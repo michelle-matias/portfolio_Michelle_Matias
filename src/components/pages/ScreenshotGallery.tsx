@@ -38,7 +38,7 @@ export function ScreenshotGallery({
 
   return (
     <>
-      <ul className="grid gap-gutter md:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-gutter md:grid-cols-2">
         {screenshots.map((screenshot) => (
           <li key={screenshot.src}>
             <figure>

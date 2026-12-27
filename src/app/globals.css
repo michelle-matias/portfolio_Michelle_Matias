@@ -32,7 +32,7 @@
   }
 
   body {
-    @apply bg-canvas font-sans text-body-md text-text;
+    @apply bg-canvas font-sans text-body-md wrap-break-word text-text;
   }
 
   h1,
@@ -88,6 +88,16 @@
   [aria-disabled="true"] {
     cursor: not-allowed;
     opacity: 0.55;
+  }
+
+  /* High contrast modes remove background colours, which mark what is selected. */
+  @media (forced-colors: active) {
+    [aria-current],
+    [aria-pressed="true"] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

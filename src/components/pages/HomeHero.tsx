@@ -28,7 +28,7 @@ export function HomeHero({ locale, profile = siteProfile }: HomeHeroProps) {
 
   return (
     <section className="page-container page-section">
-      <div className="grid items-center gap-space-xl lg:grid-cols-[7fr_5fr]">
+      <div className="grid grid-cols-1 items-center gap-space-xl lg:grid-cols-[7fr_5fr]">
         <div>
           {availability && (
             <div className="mb-space-lg">

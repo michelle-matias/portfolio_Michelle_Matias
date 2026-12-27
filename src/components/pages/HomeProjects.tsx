@@ -39,7 +39,7 @@ export function HomeProjects({
       </div>
       <ul
         className={joinClasses(
-          "mt-space-xl grid gap-gutter",
+          "mt-space-xl grid grid-cols-1 gap-gutter",
           featuredProjects.length === 1 ? "max-w-prose" : "md:grid-cols-2",
         )}
       >

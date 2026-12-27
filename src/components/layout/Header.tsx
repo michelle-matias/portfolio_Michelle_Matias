@@ -13,7 +13,7 @@ export function Header({ locale }: { locale: Locale }) {
   const text = localize(interfaceText.header, locale);
 
   return (
-    <header className="sticky top-0 z-10 border-b glass print:hidden">
+    <header className="relative top-0 z-10 border-b glass print:hidden tall-screen:sticky">
       <div className="page-container flex h-(--header-height) items-center justify-between gap-space-md">
         <Link
           href={addLocale("/", locale)}
