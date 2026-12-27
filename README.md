@@ -125,8 +125,6 @@ The site is in English and European Portuguese (`pt-PT`). It follows the interna
 ## Current limitations
 
 - The résumé cannot be downloaded yet.
-- There is no favicon or sharing image yet. The default Next.js favicon was removed.
-- The owner still has to approve the Portuguese text.
 
 ## Testing
 
