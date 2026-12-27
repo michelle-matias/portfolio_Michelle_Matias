@@ -90,16 +90,6 @@
     opacity: 0.55;
   }
 
-  /* High contrast modes remove background colours, which mark what is selected. */
-  @media (forced-colors: active) {
-    [aria-current],
-    [aria-pressed="true"] {
-      forced-color-adjust: none;
-      background-color: Highlight;
-      color: HighlightText;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
@@ -109,5 +99,18 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/*
+ * High contrast modes remove background colours, which mark what is selected.
+ * Outside the layers, so that it wins over the colours of the components.
+ */
+@media (forced-colors: active) {
+  [aria-current],
+  [aria-pressed="true"] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
   }
 }
