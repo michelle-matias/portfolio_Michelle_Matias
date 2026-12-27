@@ -305,3 +305,6 @@
     }
   }
 }
+
+/* Leaves out phones held sideways and small windows at a high zoom. */
+@custom-variant tall-screen (@media (min-height: 30rem));

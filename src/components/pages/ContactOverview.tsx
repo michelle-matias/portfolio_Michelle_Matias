@@ -26,7 +26,7 @@ export function ContactOverview({
   ].filter(({ href }) => href);
 
   return (
-    <div className="page-container grid items-start gap-space-xl page-section lg:grid-cols-2">
+    <div className="page-container grid grid-cols-1 items-start gap-space-xl page-section lg:grid-cols-2">
       <div className="space-y-space-lg">
         <SectionHeading
           level={1}
@@ -72,7 +72,7 @@ export function ContactOverview({
             >
               {text.profilesTitle}
             </h2>
-            <ul className="grid gap-gutter md:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-gutter md:grid-cols-2">
               {profiles.map(({ name, href, description }) => (
                 <Card as="li" key={name} interactive className="relative">
                   <a

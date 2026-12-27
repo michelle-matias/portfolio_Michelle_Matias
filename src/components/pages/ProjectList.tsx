@@ -17,7 +17,7 @@ export function ProjectList({ locale, label, projects }: ProjectListProps) {
     <ul
       aria-label={label}
       className={joinClasses(
-        "grid gap-gutter",
+        "grid grid-cols-1 gap-gutter",
         getColumnClasses(projects.length),
       )}
     >

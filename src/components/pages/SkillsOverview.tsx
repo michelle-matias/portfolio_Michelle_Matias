@@ -55,7 +55,7 @@ export function SkillsOverview({
           <h2 id="technical-skills" className="sr-only">
             {text.technicalTitle}
           </h2>
-          <ul className="grid gap-gutter md:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-gutter md:grid-cols-2">
             {groups.map(({ category, icon, names }) => (
               <SkillGroupCard
                 key={category}

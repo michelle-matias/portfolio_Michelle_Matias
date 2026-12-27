@@ -18,7 +18,7 @@ export function Footer({ locale, links = profile.links }: FooterProps) {
   return (
     <footer className="inverse print:hidden">
       <div className="page-container py-space-xl">
-        <div className="grid gap-space-lg md:grid-cols-[2fr_1fr_1fr]">
+        <div className="grid grid-cols-1 gap-space-lg md:grid-cols-[2fr_1fr_1fr]">
           <div>
             <p className="font-display text-headline-sm">{profile.name}</p>
             <p className="mt-space-xs font-mono text-code-lg text-decorative">
