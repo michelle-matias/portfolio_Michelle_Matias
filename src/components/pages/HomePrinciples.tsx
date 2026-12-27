@@ -10,7 +10,7 @@ export function HomePrinciples({ locale }: { locale: Locale }) {
   return (
     <section
       aria-labelledby="principles"
-      className="page-container page-section"
+      className="page-container pt-(--section-padding)"
     >
       <div className="grid items-center gap-space-lg rounded-lg border bg-surface-soft p-space-lg lg:grid-cols-3 lg:p-space-xl">
         <SectionHeading
