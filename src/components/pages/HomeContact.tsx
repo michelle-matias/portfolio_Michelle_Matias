@@ -21,7 +21,7 @@ export function HomeContact({
       aria-labelledby="say-hello"
       className="page-container page-section"
     >
-      <div className="grid items-center gap-space-lg rounded-lg border bg-panel p-space-lg shadow-card lg:grid-cols-[1fr_auto] lg:p-space-xl">
+      <div className="grid reveal items-center gap-space-lg rounded-lg border bg-panel p-space-lg shadow-card lg:grid-cols-[1fr_auto] lg:p-space-xl">
         <div>
           {availability && (
             <div className="mb-space-md">

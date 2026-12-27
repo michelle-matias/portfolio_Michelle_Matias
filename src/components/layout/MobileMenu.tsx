@@ -71,7 +71,7 @@ export function MobileMenu({
       <div
         id={panelId}
         hidden={!isOpen}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-b bg-canvas shadow-raised"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-height))] enter overflow-y-auto border-b bg-canvas shadow-raised"
       >
         <NavigationLinks
           links={links}

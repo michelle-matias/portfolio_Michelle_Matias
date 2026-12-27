@@ -59,6 +59,10 @@
     @apply text-headline-sm;
   }
 
+  a {
+    @apply transition-colors;
+  }
+
   p {
     text-wrap: pretty;
   }
