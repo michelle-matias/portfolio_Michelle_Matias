@@ -37,6 +37,13 @@ describe("ContactOverview", () => {
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
+  it("shows the form with fields that their labels reach", () => {
+    renderContact(allLinks);
+    expect(screen.getByRole("textbox", { name: "Your email" })).toBe(
+      document.getElementById("email"),
+    );
+  });
+
   it("copies the email address and announces it", async () => {
     writeText.mockResolvedValue(undefined);
     renderContact(allLinks, "pt");

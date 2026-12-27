@@ -33,6 +33,20 @@ npm run dev
 
 The site is then available at <http://localhost:3000>.
 
+## Environment variables
+
+The contact form sends its messages with [Resend](https://resend.com). Everything else works without any setting.
+
+| Variable         | Purpose                                |
+| ---------------- | -------------------------------------- |
+| `RESEND_API_KEY` | API key that sends the form's messages |
+
+1. Create a Resend account with the email address in `src/content/profile.ts`. Without a domain of its own, Resend only delivers to that address.
+2. Create an API key that can only send emails.
+3. Copy `.env.example` to `.env.local` and add the key. For the published site, add it to the settings of the hosting service. Never commit it.
+
+Without a key, the form tells visitors to write to the email address instead.
+
 ## Available commands
 
 | Command                | Description                                          |
