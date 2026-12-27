@@ -7,9 +7,10 @@ export const interfaceText = {
     en: "Michelle Matias — Portfolio",
     pt: "Michelle Matias — Portefólio",
   },
+  /** Shown by search engines and in shared links. */
   siteDescription: {
-    en: "Personal resume and portfolio website.",
-    pt: "Site pessoal com currículo e portefólio.",
+    en: "Portfolio of Michelle Matias, a software development student in Tomar, Portugal, open to internship opportunities. See projects, skills and résumé.",
+    pt: "Portefólio de Michelle Matias, estudante de desenvolvimento de software em Tomar, com disponibilidade para estágio. Veja projetos, competências e currículo.",
   },
   skipToContent: {
     en: "Skip to main content",
@@ -32,6 +33,29 @@ export const interfaceText = {
     projects: { en: "Projects", pt: "Projetos" },
     resume: { en: "Résumé", pt: "Currículo" },
     contact: { en: "Contact", pt: "Contacto" },
+  },
+  /** Shown by search engines and in shared links. */
+  pageDescriptions: {
+    about: {
+      en: "How Michelle Matias went from multimedia and television production to software development, and what matters to Michelle at work.",
+      pt: "Como Michelle Matias passou da multimédia e da produção televisiva para o desenvolvimento de software, e o que valoriza no trabalho.",
+    },
+    skills: {
+      en: "The programming languages, frameworks, databases and tools that Michelle Matias uses in projects and studies.",
+      pt: "As linguagens de programação, frameworks, bases de dados e ferramentas que Michelle Matias usa em projetos e no curso.",
+    },
+    projects: {
+      en: "Web and mobile projects by Michelle Matias, with the goals, technologies and story behind each one.",
+      pt: "Projetos web e móveis de Michelle Matias, com os objetivos, as tecnologias e a história de cada um.",
+    },
+    resume: {
+      en: "The résumé of Michelle Matias: education in software and television production, and professional experience.",
+      pt: "O currículo de Michelle Matias: formação em software e produção televisiva, e experiência profissional.",
+    },
+    contact: {
+      en: "Get in touch with Michelle Matias about an internship or a project, by email, LinkedIn or the contact form.",
+      pt: "Contacte Michelle Matias sobre um estágio ou um projeto, por email, pelo LinkedIn ou pelo formulário.",
+    },
   },
   pagePlaceholder: {
     en: "This page is not built yet.",

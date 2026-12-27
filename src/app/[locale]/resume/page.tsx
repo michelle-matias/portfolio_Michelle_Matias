@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import { ResumeOverview } from "@/components/pages/ResumeOverview";
+import { getPageMetadata } from "@/lib/getPageMetadata";
 import { getPageText } from "@/lib/getPageText";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/resume">): Promise<Metadata> {
-  const { text } = await getPageText(params);
-  return { title: text.pageTitles.resume };
+  const { locale, text } = await getPageText(params);
+
+  return getPageMetadata({
+    locale,
+    path: "/resume",
+    title: text.pageTitles.resume,
+    description: text.pageDescriptions.resume,
+  });
 }
 
 export default async function ResumePage({

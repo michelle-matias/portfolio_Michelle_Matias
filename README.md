@@ -87,6 +87,12 @@ The site is in English and European Portuguese (`pt-PT`). It follows the interna
 - `localize(value, locale)` from `src/lib/i18n.ts` reads content in one language. Pages get the language and the interface text from `getPageText(params)`.
 - The page names in the address are the same in both languages, so the language switch only changes the first part.
 
+## Search and sharing details
+
+`getPageMetadata` in `src/lib/` gives each page its title, description, addresses in both languages and sharing image. The image itself is drawn by `src/app/[locale]/sharing-image.png/route.tsx`, and the sitemap and robots file are in `src/app/`.
+
+These details need the public address of the site. Set `SITE_URL`, such as `https://example.com`, in the hosting service before the build. Other builds use the local address.
+
 ## Project structure
 
 ```text

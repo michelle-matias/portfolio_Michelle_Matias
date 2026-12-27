@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/pages/CaseStudy";
 import { projects } from "@/content/projects";
+import { getPageMetadata } from "@/lib/getPageMetadata";
 import { getPageText } from "@/lib/getPageText";
 import { localize } from "@/lib/i18n";
 import { getProjectBySlug } from "@/lib/projects";
@@ -27,7 +28,12 @@ export async function generateMetadata({
   const { locale, project } = await getPageProject(params);
   const { title, description } = localize(project, locale);
 
-  return { title, description };
+  return getPageMetadata({
+    locale,
+    path: `/projects/${project.slug}`,
+    title,
+    description,
+  });
 }
 
 export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
