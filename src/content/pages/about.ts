@@ -13,11 +13,11 @@ export const aboutPageText = {
     },
     {
       en: "I had learned what I had to, and I wanted a new challenge. I found software super interesting, so in 2025 I went back to the Polytechnic Institute of Tomar to study it.",
-      pt: "Já tinha aprendido o que tinha a aprender e queria um novo desafio. Achei a área do software superinteressante, por isso voltei em 2025 ao Instituto Politécnico de Tomar para a estudar.",
+      pt: "Já tinha aprendido o que tinha a aprender e queria um novo desafio. Achei o desenvolvimento de software superinteressante, por isso, em 2025, voltei a estudar no Instituto Politécnico de Tomar.",
     },
     {
       en: "Working in restaurants and shops taught me to communicate clearly, manage my time and solve problems. I bring that to every team I join.",
-      pt: "O trabalho em restaurantes e lojas ensinou-me a comunicar com clareza, a gerir o tempo e a resolver problemas. Levo isso para todas as equipas em que entro.",
+      pt: "O trabalho em restaurantes e lojas ensinou-me a comunicar com clareza, a gerir o tempo e a resolver problemas. Levo essa experiência para cada equipa em que entro.",
     },
   ],
   quote: {
