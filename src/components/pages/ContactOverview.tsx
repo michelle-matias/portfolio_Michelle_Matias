@@ -3,9 +3,11 @@ import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { contactPageText } from "@/content/pages/contact";
+import { contactFormText } from "@/content/pages/contactForm";
 import { profile as siteProfile } from "@/content/profile";
 import { localize, type Locale } from "@/lib/i18n";
 import type { Profile } from "@/types/content";
+import { ContactForm } from "./ContactForm";
 import { CopyEmailButton } from "./CopyEmailButton";
 
 type ContactOverviewProps = { locale: Locale; profile?: Profile };
@@ -25,28 +27,21 @@ export function ContactOverview({
 
   return (
     <div className="page-container grid items-start gap-space-xl page-section lg:grid-cols-2">
-      <div>
+      <div className="space-y-space-lg">
         <SectionHeading
           level={1}
           label={text.label}
           title={text.title}
           description={text.introduction}
         />
-        {availability && (
-          <div className="mt-space-lg">
-            <Badge>{availability}</Badge>
-          </div>
-        )}
-      </div>
-
-      <div className="space-y-space-lg">
+        {availability && <Badge>{availability}</Badge>}
         {email && (
           <section
-            aria-labelledby="email"
+            aria-labelledby="email-address"
             className="rounded-lg border bg-panel p-space-md shadow-card md:p-space-lg"
           >
             <h2
-              id="email"
+              id="email-address"
               className="flex items-center gap-space-sm font-mono text-code-lg text-accent"
             >
               <Mail aria-hidden="true" className="size-5" />
@@ -97,6 +92,10 @@ export function ContactOverview({
           </section>
         )}
       </div>
+
+      {email && (
+        <ContactForm text={localize(contactFormText, locale)} email={email} />
+      )}
     </div>
   );
 }
